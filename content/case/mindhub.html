@@ -1,0 +1,35 @@
+<article class="case" data-case-id="mindhub">
+  <header class="wrap case-hero">
+    <a class="back-link" href="/#mindhub">← Back to the atlas</a>
+    <p class="eyebrow">Case study · MindHub</p>
+    <{{H1}} class="case-title" id="case-title-mindhub">A <em>provider-agnostic</em> AI platform</{{H1}}>
+    <p class="case-lede">I architected and built MindHub’s production AI platform, from the first service through deployment and day-to-day operations.</p>
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Backend Engineer</dd></div>
+      <div><dt>When</dt><dd>Feb 2026 – present</dd></div>
+      <div><dt>Where</dt><dd>Chicago, IL</dd></div>
+      <div><dt>Core</dt><dd>FastAPI · AWS · OpenSearch</dd></div>
+    </dl>
+  </header>
+
+  <figure class="wrap case-viz">
+    <div class="viz-frame"><div class="diagram" data-diagram="mindhub" role="img" aria-label="Diagram: a client calls an auth layer, then an async FastAPI service on ECS Fargate, then an AI gateway that fans out to OpenAI, Gemini, Anthropic and Bedrock and streams tokens back. The service also queries OpenSearch, auth talks to Stripe, and Terraform deploys the service."></div></div>
+    <figcaption class="legend"><span><i class="req"></i>Requests</span><span><i class="data"></i>Streamed tokens</span><span><i class="ctl"></i>Deploys</span></figcaption>
+  </figure>
+
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <{{H2}}>What I built</{{H2}}>
+      <ol class="points" data-for="mindhub">
+        <li data-part="1"><span class="num">1</span><div><b>An async FastAPI backend on AWS ECS Fargate</b><span>Architected and built the platform’s core service, with infrastructure and deploys automated through Terraform, ECS, ECR and GitHub Actions.</span></div></li>
+        <li data-part="2"><span class="num">2</span><div><b>A provider-agnostic AI gateway</b><span>One interface over OpenAI, Gemini, Anthropic and Amazon Bedrock, with real-time streaming back to the client.</span></div></li>
+        <li data-part="3"><span class="num">3</span><div><b>Hybrid search in OpenSearch</b><span>Document retrieval that combines BM25 keyword scoring with HNSW vector search.</span></div></li>
+        <li data-part="4"><span class="num">4</span><div><b>Authentication, entitlements and billing</b><span>Sign-in, plan entitlements and Stripe subscriptions to support onboarding.</span></div></li>
+      </ol>
+    </section>
+    <section class="case-sec">
+      <{{H2}}>Stack</{{H2}}>
+      <ul class="chips"><li>Python</li><li>FastAPI</li><li>AsyncIO</li><li>Server-Sent Events</li><li>AWS ECS Fargate</li><li>ECR</li><li>OpenSearch</li><li>Stripe</li><li>Terraform</li><li>GitHub Actions</li></ul>
+    </section>
+  </div>
+</article>

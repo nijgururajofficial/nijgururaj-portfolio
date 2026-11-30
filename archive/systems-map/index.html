@@ -1,0 +1,267 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nijgururaj Ashtagi · Backend Engineer</title>
+  <meta name="description" content="Nijgururaj Ashtagi (Guru), backend engineer in Chicago. Production AI platforms, distributed systems and cloud infrastructure with Python, FastAPI and AWS.">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta name="theme-color" content="#080908">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Nijgururaj Ashtagi · Backend Engineer">
+  <meta property="og:description" content="AI platforms, distributed systems and cloud infrastructure, each drawn as a live 3D system diagram.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:image" content="{{SITE_URL}}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nijgururaj Ashtagi",
+    "alternateName": "Guru",
+    "jobTitle": "Backend Engineer",
+    "worksFor": { "@type": "Organization", "name": "MindHub" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Illinois Institute of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University" }
+    ],
+    "sameAs": ["https://linkedin.com/in/nijgururaj15", "https://github.com/nijgururajofficial"],
+    "url": "{{SITE_URL}}/"
+  }
+  </script>
+  <script>
+    try {
+      var q = new URLSearchParams(location.search).get('view');
+      if (q === 'read' || (q !== 'map' && localStorage.getItem('guru-view') === 'read')) document.documentElement.dataset.pref = 'read';
+    } catch (e) {}
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#mindhub">Skip to the case studies</a>
+  <a class="skip" href="#contact">Skip to contact</a>
+
+  <header class="hud">
+    <a class="brand" href="#astrolabe" data-jump="0"><b>Nijgururaj Ashtagi</b><span>Backend Engineer</span></a>
+    <nav class="hud-nav" aria-label="Sections">
+      <a href="#mindhub" data-jump="1">Work</a>
+      <a href="#foundry" data-jump="3">Systems</a>
+      <a href="#observatory" data-jump="4">Explorations</a>
+      <a href="#meridian" data-jump="5">Contact</a>
+    </nav>
+    <div class="hud-actions">
+      <button type="button" class="hud-btn" id="read-toggle" aria-pressed="true" hidden><span class="long">Simple </span>read view</button>
+      <a class="hud-btn hud-resume" href="/resume.pdf" download>Résumé</a>
+    </div>
+  </header>
+
+  <canvas id="stage" aria-hidden="true"></canvas>
+  <div class="posters" aria-hidden="true">
+    <picture data-realm="0"><source type="image/avif" srcset="/posters/r00-land.avif" media="(min-aspect-ratio: 11/10)"><source type="image/avif" srcset="/posters/r00-port.avif"><source type="image/webp" srcset="/posters/r00-land.webp" media="(min-aspect-ratio: 11/10)"><img src="/posters/r00-port.webp" alt="" loading="lazy" decoding="async"></picture>
+    <picture data-realm="1"><source type="image/avif" srcset="/posters/r01-land.avif" media="(min-aspect-ratio: 11/10)"><source type="image/avif" srcset="/posters/r01-port.avif"><source type="image/webp" srcset="/posters/r01-land.webp" media="(min-aspect-ratio: 11/10)"><img src="/posters/r01-port.webp" alt="" loading="lazy" decoding="async"></picture>
+    <picture data-realm="2"><source type="image/avif" srcset="/posters/r02-land.avif" media="(min-aspect-ratio: 11/10)"><source type="image/avif" srcset="/posters/r02-port.avif"><source type="image/webp" srcset="/posters/r02-land.webp" media="(min-aspect-ratio: 11/10)"><img src="/posters/r02-port.webp" alt="" loading="lazy" decoding="async"></picture>
+    <picture data-realm="3"><source type="image/avif" srcset="/posters/r03-land.avif" media="(min-aspect-ratio: 11/10)"><source type="image/avif" srcset="/posters/r03-port.avif"><source type="image/webp" srcset="/posters/r03-land.webp" media="(min-aspect-ratio: 11/10)"><img src="/posters/r03-port.webp" alt="" loading="lazy" decoding="async"></picture>
+    <picture data-realm="4"><source type="image/avif" srcset="/posters/r04-land.avif" media="(min-aspect-ratio: 11/10)"><source type="image/avif" srcset="/posters/r04-port.avif"><source type="image/webp" srcset="/posters/r04-land.webp" media="(min-aspect-ratio: 11/10)"><img src="/posters/r04-port.webp" alt="" loading="lazy" decoding="async"></picture>
+    <picture data-realm="5"><source type="image/avif" srcset="/posters/r05-land.avif" media="(min-aspect-ratio: 11/10)"><source type="image/avif" srcset="/posters/r05-port.avif"><source type="image/webp" srcset="/posters/r05-land.webp" media="(min-aspect-ratio: 11/10)"><img src="/posters/r05-port.webp" alt="" loading="lazy" decoding="async"></picture>
+  </div>
+  <div class="tags" aria-hidden="true"></div>
+  <div class="veil" aria-hidden="true"></div>
+
+  <nav class="rail" aria-label="Realms of the map">
+    <ol>
+      <li><a href="#astrolabe" data-jump="0"><span class="rail-n">00</span><span class="rail-t">Overview</span></a></li>
+      <li><a href="#mindhub" data-jump="1"><span class="rail-n">01</span><span class="rail-t">MindHub</span></a></li>
+      <li><a href="#s3cura" data-jump="2"><span class="rail-n">02</span><span class="rail-t">S3CURA</span></a></li>
+      <li><a href="#foundry" data-jump="3"><span class="rail-n">03</span><span class="rail-t">Systems</span></a></li>
+      <li><a href="#observatory" data-jump="4"><span class="rail-n">04</span><span class="rail-t">Explorations</span></a></li>
+      <li><a href="#meridian" data-jump="5"><span class="rail-n">05</span><span class="rail-t">Contact</span></a></li>
+    </ol>
+  </nav>
+  <div class="pill">
+    <button type="button" class="pill-btn" data-step="-1" aria-label="Previous realm">↑</button>
+    <span class="pill-now" aria-live="polite">00 / 05</span>
+    <button type="button" class="pill-btn" data-step="1" aria-label="Next realm">↓</button>
+  </div>
+
+  <main id="main">
+    <section class="realm realm-hero" id="astrolabe" data-realm="0" data-side="left" aria-labelledby="hero-h">
+      <span class="snap" aria-hidden="true"></span>
+      <div class="realm-card hero-card">
+        <p class="realm-k"><span class="realm-n">00</span> Overview</p>
+        <p class="hero-name">Nijgururaj Ashtagi (Guru) · Chicago, IL</p>
+        <h1 id="hero-h">Backend Engineer <span>AI platforms, distributed systems &amp; cloud infrastructure</span></h1>
+        <p class="hero-sum">I build production AI platforms, distributed systems and cloud infrastructure with Python, FastAPI and AWS, and take them from architecture through deployment and operations.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#mindhub" data-jump="1">Explore the realms</a>
+          <a class="btn" href="/resume.pdf" download>Résumé (PDF)</a>
+          <a class="btn" href="#meridian" data-jump="5">Contact</a>
+        </div>
+        <p class="hero-hint map-only">Scroll to travel the map, or switch to the simple read view at the top.</p>
+      </div>
+    </section>
+
+    <section class="realm" id="mindhub" data-realm="1" data-side="right" aria-labelledby="mindhub-h">
+      <span class="snap" aria-hidden="true"></span>
+      <article class="realm-card">
+        <p class="realm-k"><span class="realm-n">01</span> AI platform</p>
+        <h2 id="mindhub-h">MindHub</h2>
+        <p class="realm-role">Backend Engineer · Feb 2026 – present · Chicago</p>
+        <p class="realm-sum">I architected and built MindHub’s production AI platform, from the first service through deployment and operations.</p>
+        <ol class="realm-facts parts">
+          <li data-part="1"><span class="num">1</span><span>Async FastAPI backend on AWS ECS Fargate, deployed with Terraform, ECR and GitHub Actions</span></li>
+          <li data-part="2"><span class="num">2</span><span>Provider-agnostic AI gateway across OpenAI, Gemini, Anthropic and Amazon Bedrock, with real-time streaming</span></li>
+          <li data-part="3"><span class="num">3</span><span>Hybrid search in OpenSearch, combining BM25 with HNSW vector search</span></li>
+          <li data-part="4"><span class="num">4</span><span>Authentication, entitlements and Stripe billing</span></li>
+        </ol>
+        <ul class="chips"><li>FastAPI</li><li>AsyncIO</li><li>ECS Fargate</li><li>OpenSearch</li><li>Stripe</li><li>Terraform</li></ul>
+        <a class="btn btn-case" href="/work/mindhub.html" data-case="mindhub">Read the case study <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <section class="realm" id="s3cura" data-realm="2" data-side="left" aria-labelledby="s3cura-h">
+      <span class="snap" aria-hidden="true"></span>
+      <article class="realm-card">
+        <p class="realm-k"><span class="realm-n">02</span> Edge video platform</p>
+        <h2 id="s3cura-h">S3CURA Inc.</h2>
+        <p class="realm-role">Founding Engineer · Jan 2025 – Feb 2026 · Chicago</p>
+        <p class="realm-sum">I built the backend, cloud infrastructure and deployment systems for a distributed edge-computing video platform.</p>
+        <ol class="realm-facts parts">
+          <li data-part="1"><span class="num">1</span><span>Secure video ingestion and playback: RTSP in from cameras, WebRTC and HLS out to viewers</span></li>
+          <li data-part="2"><span class="num">2</span><span>Remote provisioning and over-the-air deployment for Linux edge devices with Docker and systemd</span></li>
+          <li data-part="3"><span class="num">3</span><span>Asynchronous video forensics and cloud-edge sync on SQS and DynamoDB</span></li>
+        </ol>
+        <ul class="chips"><li>RTSP</li><li>WebRTC</li><li>HLS</li><li>Docker</li><li>systemd</li><li>SQS</li><li>DynamoDB</li></ul>
+        <a class="btn btn-case" href="/work/s3cura.html" data-case="s3cura">Read the case study <span aria-hidden="true">→</span></a>
+      </article>
+    </section>
+
+    <section class="realm" id="foundry" data-realm="3" data-side="right" aria-labelledby="foundry-h">
+      <span class="snap" aria-hidden="true"></span>
+      <article class="realm-card">
+        <p class="realm-k"><span class="realm-n">03</span> Selected systems</p>
+        <h2 id="foundry-h">Selected technical systems</h2>
+        <div class="entry" data-part="1">
+          <h3><span class="num">1</span>Enterprise RAG System</h3>
+          <p>Hybrid retrieval for natural-language questions across structured SQL data and unstructured documents.</p>
+          <ul class="chips"><li>RAG</li><li>SQL</li><li>Documents</li><li>Hybrid retrieval</li></ul>
+          <a class="btn btn-case" href="/work/rag.html" data-case="rag">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="entry" data-part="2">
+          <h3><span class="num">2</span>Financial News Signal Pipeline</h3>
+          <p>Processed financial articles and fine-tuned transformer models for event extraction, with Airflow and MLflow for the analysis.</p>
+          <ul class="chips"><li>Transformers</li><li>Airflow</li><li>MLflow</li></ul>
+          <a class="btn btn-case" href="/work/signals.html" data-case="signals">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+      </article>
+    </section>
+
+    <section class="realm" id="observatory" data-realm="4" data-side="left" aria-labelledby="observatory-h">
+      <span class="snap" aria-hidden="true"></span>
+      <article class="realm-card">
+        <p class="realm-k"><span class="realm-n">04</span> Explorations</p>
+        <h2 id="observatory-h">Side projects</h2>
+        <p class="realm-sum">Where I point the same engineering habits at the sky, and at how we should build.</p>
+        <div class="entry" data-part="1">
+          <h3><span class="num">1</span>TESS Exoplanet Hunter</h3>
+          <p>A Python pipeline that searches TESS light curves for transits with Lightkurve and Box Least Squares. Validated on a known planet, then run over a vetted 25-target batch.</p>
+          <a class="btn btn-case" href="/work/tess.html" data-case="tess">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <div class="entry" data-part="2">
+          <h3><span class="num">2</span>Kerr Black Hole Renderer</h3>
+          <p>An experimental real-time renderer for a rotating black hole scene, in Python with Taichi on Apple Metal.</p>
+          <a class="btn btn-case" href="/work/kerr.html" data-case="kerr">Read the case study <span aria-hidden="true">→</span></a>
+        </div>
+        <details class="entry ethics" data-part="3">
+          <summary><span class="num">3</span> What do we owe the people who use what we build?</summary>
+          <p>Much of my work sits where people rarely look, in sign-in, entitlements, billing, video pipelines, and the deploy that updates a device in someone’s building. These are my working answers, and I revise them.</p>
+          <ul class="realm-facts">
+            <li><b>Reliability.</b> If someone plans their day around a tool, it should be there when they open it.</li>
+            <li><b>Clarity about their data.</b> People should know where camera footage, indexed documents and a card on file go, and who can see them.</li>
+            <li><b>Honest limits.</b> An AI answer should show what it was based on and say when it doesn’t know.</li>
+            <li><b>A way out.</b> Cancelling, exporting and deleting should be as easy as signing up.</li>
+          </ul>
+        </details>
+      </article>
+    </section>
+
+    <section class="realm realm-last" id="meridian" data-realm="5" data-side="left" aria-labelledby="meridian-h">
+      <span class="snap" aria-hidden="true"></span>
+      <article class="realm-card meridian-card">
+        <p class="realm-k"><span class="realm-n">05</span> Credentials &amp; contact</p>
+        <h2 id="meridian-h">Everything on one map</h2>
+        <p class="realm-sum">Behind this card, every system above sits on one board. Here is the rest of the record.</p>
+        <div class="meridian-grid">
+          <div class="mg-block">
+            <h3>Education</h3>
+            <dl class="creds">
+              <div><dt>M.S. Computer Science</dt><dd>Illinois Institute of Technology · Chicago · 2024–2026</dd></div>
+              <div><dt>B.E. Computer Science, Honours in Data Science</dt><dd>Savitribai Phule Pune University · Pune · 2020–2024</dd></div>
+            </dl>
+            <h3>Publication</h3>
+            <p class="mg-p">Co-authored research on image captioning with transfer learning, published in Springer ICDSA 2024.</p>
+          </div>
+          <div class="mg-block">
+            <h3>Stack</h3>
+            <dl class="matrix">
+              <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript</dd></div>
+              <div><dt>Backend</dt><dd>FastAPI, REST, AsyncIO, WebSockets, SSE, Pydantic, OAuth2, JWT</dd></div>
+              <div><dt>Cloud</dt><dd>AWS ECS, Lambda, EC2, S3, DynamoDB, SQS, ECR, CloudWatch, IAM · Terraform, Docker, GitHub Actions</dd></div>
+              <div><dt>AI &amp; data</dt><dd>LLM integration, RAG, embeddings, vector search, LlamaIndex, Hugging Face Transformers, PyTorch, TensorFlow</dd></div>
+              <div><dt>Data stores</dt><dd>PostgreSQL, DynamoDB, OpenSearch, Redis, FAISS</dd></div>
+              <div><dt>Systems</dt><dd>Linux, systemd, edge computing, RTSP, WebRTC, HLS</dd></div>
+            </dl>
+          </div>
+          <div class="mg-block mg-contact" id="contact">
+            <h3>Contact</h3>
+            <p class="mg-p">Write to me about backend roles, systems, or anything on this map.</p>
+            <div class="email-row">
+              <span class="email" id="email">nijgururaja12@gmail.com</span>
+              <button type="button" class="btn btn-small" id="copy-email">Copy email</button>
+              <span class="copy-status" role="status" aria-live="polite"></span>
+            </div>
+            <ul class="links">
+              <li><a href="https://linkedin.com/in/nijgururaj15" target="_blank" rel="noopener">LinkedIn ↗</a></li>
+              <li><a href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">GitHub ↗</a></li>
+              <li><a href="/resume.pdf" download>Résumé (PDF)</a></li>
+            </ul>
+          </div>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>Nijgururaj Ashtagi · Chicago, IL</span>
+    <a href="#astrolabe" data-jump="0">Back to the top ↑</a>
+  </footer>
+
+  <p class="notice" role="status" aria-live="polite" hidden></p>
+
+  <dialog class="drawer" id="case-mindhub" aria-labelledby="case-title-mindhub">
+    <div class="drawer-bar"><a class="drawer-page" href="/work/mindhub.html">Open as a page ↗</a><button type="button" class="drawer-close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <!-- @include content/case/mindhub.html level=2 -->
+  </dialog>
+  <dialog class="drawer" id="case-s3cura" aria-labelledby="case-title-s3cura">
+    <div class="drawer-bar"><a class="drawer-page" href="/work/s3cura.html">Open as a page ↗</a><button type="button" class="drawer-close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <!-- @include content/case/s3cura.html level=2 -->
+  </dialog>
+  <dialog class="drawer" id="case-rag" aria-labelledby="case-title-rag">
+    <div class="drawer-bar"><a class="drawer-page" href="/work/rag.html">Open as a page ↗</a><button type="button" class="drawer-close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <!-- @include content/case/rag.html level=2 -->
+  </dialog>
+  <dialog class="drawer" id="case-signals" aria-labelledby="case-title-signals">
+    <div class="drawer-bar"><a class="drawer-page" href="/work/signals.html">Open as a page ↗</a><button type="button" class="drawer-close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <!-- @include content/case/signals.html level=2 -->
+  </dialog>
+  <dialog class="drawer" id="case-tess" aria-labelledby="case-title-tess">
+    <div class="drawer-bar"><a class="drawer-page" href="/work/tess.html">Open as a page ↗</a><button type="button" class="drawer-close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <!-- @include content/case/tess.html level=2 -->
+  </dialog>
+  <dialog class="drawer" id="case-kerr" aria-labelledby="case-title-kerr">
+    <div class="drawer-bar"><a class="drawer-page" href="/work/kerr.html">Open as a page ↗</a><button type="button" class="drawer-close" data-close>Close <span aria-hidden="true">✕</span></button></div>
+    <!-- @include content/case/kerr.html level=2 -->
+  </dialog>
+</body>
+</html>

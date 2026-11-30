@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Nijgururaj Ashtagi · Backend Engineer</title>
+  <meta name="description" content="Nijgururaj Ashtagi (Guru), backend engineer in Chicago building AI platforms and distributed systems with Python, FastAPI and AWS.">
+  <link rel="canonical" href="{{SITE_URL}}/">
+  <meta name="theme-color" content="#0a0806">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Nijgururaj Ashtagi · Backend Engineer">
+  <meta property="og:description" content="An atlas of the systems I have built: AI platforms, edge video, retrieval and signal pipelines.">
+  <meta property="og:url" content="{{SITE_URL}}/">
+  <meta property="og:image" content="{{SITE_URL}}/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Nijgururaj Ashtagi",
+    "alternateName": "Guru",
+    "jobTitle": "Backend Engineer",
+    "worksFor": { "@type": "Organization", "name": "MindHub" },
+    "address": { "@type": "PostalAddress", "addressLocality": "Chicago", "addressRegion": "IL", "addressCountry": "US" },
+    "alumniOf": [
+      { "@type": "CollegeOrUniversity", "name": "Illinois Institute of Technology" },
+      { "@type": "CollegeOrUniversity", "name": "Savitribai Phule Pune University" }
+    ],
+    "sameAs": ["https://linkedin.com/in/nijgururaj15", "https://github.com/nijgururajofficial"],
+    "url": "{{SITE_URL}}/"
+  }
+  </script>
+  <script>
+    // Decide before first paint whether the map runs, so the page never jumps between layouts.
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      if (/[?&]view=read\b/.test(location.search)) return;
+      try { if (document.createElement('canvas').getContext('webgl2')) d.classList.add('gl'); } catch (e) {}
+    })();
+  </script>
+  <script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+  <a class="skip" href="#credits">Skip to the credits: experience, education and contact</a>
+
+  <header class="hud">
+    <a class="hud-name" href="#prologue">Nijgururaj Ashtagi</a>
+    <nav class="hud-links" aria-label="Page">
+      <a href="#credits">Credits</a>
+      <a class="contact-link" href="#write">Contact</a>
+      <a class="resume" href="/resume.pdf" download>Résumé</a>
+    </nav>
+  </header>
+
+  <canvas class="atlas" id="atlas" aria-hidden="true"></canvas>
+  <div class="atlas-tags" aria-hidden="true"></div>
+  <p class="loading" aria-hidden="true">Unfolding the map…</p>
+
+  <nav class="chapters" aria-label="Chapters">
+    <ol>
+      <li><a href="#prologue"><span class="rn">I</span><span class="cn">Prologue</span></a></li>
+      <li><a href="#mindhub"><span class="rn">II</span><span class="cn">MindHub</span></a></li>
+      <li><a href="#s3cura"><span class="rn">III</span><span class="cn">S3CURA</span></a></li>
+      <li><a href="#foundry"><span class="rn">IV</span><span class="cn">The Foundry</span></a></li>
+      <li><a href="#observatory"><span class="rn">V</span><span class="cn">The Observatory</span></a></li>
+      <li><a href="#write"><span class="rn">VI</span><span class="cn">Write to me</span></a></li>
+    </ol>
+    <div class="chapters-bar" aria-hidden="true"><i></i></div>
+  </nav>
+
+  <main>
+    <section class="chapter prologue" id="prologue" data-scene="prologue" aria-labelledby="pro-h">
+      <div class="title-card center">
+        <p class="kicker">41° 52′ N · 87° 37′ W · Chicago</p>
+        <h1 id="pro-h" class="tc-title">Nijgururaj Ashtagi</h1>
+        <p class="tc-sub">Backend engineer. I build the machinery behind AI platforms and distributed systems, and run it in production.</p>
+        <p class="tc-cue" aria-hidden="true">Scroll to unfold the map <span>↓</span></p>
+      </div>
+    </section>
+
+    <section class="chapter" id="mindhub" data-scene="mindhub" aria-labelledby="mh-h">
+      <div class="title-card">
+        <p class="kicker">II · Backend Engineer · Feb 2026 – present</p>
+        <h2 id="mh-h" class="tc-title">MindHub</h2>
+        <p class="tc-sub">A provider-agnostic AI platform</p>
+        <p class="tc-text">An async FastAPI backend on ECS Fargate. Its AI gateway puts OpenAI, Gemini, Anthropic and Amazon Bedrock behind one interface and streams answers as they are written. Hybrid search in OpenSearch pairs BM25 with HNSW vectors, and auth, entitlements and Stripe billing guard the way in. Shipped with Terraform, ECR and GitHub Actions.</p>
+        <ul class="tc-key" aria-label="What the map shows">
+          <li><b>Keep</b> FastAPI service</li>
+          <li><b>Towers</b> model providers</li>
+          <li><b>Vault</b> hybrid search</li>
+          <li><b>Gate</b> auth &amp; billing</li>
+        </ul>
+        <div class="tc-links"><a class="quiet-link" href="/work/mindhub.html">Read the case study <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="s3cura" data-scene="s3cura" aria-labelledby="s3-h">
+      <div class="title-card">
+        <p class="kicker">III · Founding Engineer · Jan 2025 – Feb 2026</p>
+        <h2 id="s3-h" class="tc-title">S3CURA</h2>
+        <p class="tc-sub">Cloud and edge systems for a video platform</p>
+        <p class="tc-text">Backend, cloud infrastructure and deployment for a distributed edge video platform, built with customers in the loop. Cameras stream RTSP to Linux edge devices that I provisioned and updated over the air with Docker and systemd. Asynchronous video-forensics pipelines and cloud-edge sync run on SQS and DynamoDB, and viewers watch over WebRTC and HLS.</p>
+        <ul class="tc-key" aria-label="What the map shows">
+          <li><b>Lighthouses</b> edge devices</li>
+          <li><b>Relay</b> SQS queue</li>
+          <li><b>Dome</b> DynamoDB sync</li>
+          <li><b>Mast</b> playback</li>
+        </ul>
+        <div class="tc-links"><a class="quiet-link" href="/work/s3cura.html">Read the case study <span aria-hidden="true">→</span></a></div>
+      </div>
+    </section>
+
+    <section class="chapter" id="foundry" data-scene="foundry" aria-labelledby="fd-h">
+      <div class="title-card">
+        <p class="kicker">IV · System design · Retrieval &amp; NLP</p>
+        <h2 id="fd-h" class="tc-title">The Foundry</h2>
+        <p class="tc-sub">Two systems that turn raw text into answers</p>
+        <p class="tc-text">An Enterprise RAG system answers natural-language questions across structured SQL data and unstructured documents with hybrid retrieval. Beside it, a Financial News Signal Pipeline runs articles through Airflow into fine-tuned transformer models that extract market events, with every experiment tracked in MLflow.</p>
+        <ul class="tc-key" aria-label="What the map shows">
+          <li><b>Archive</b> RAG over SQL &amp; documents</li>
+          <li><b>Mill</b> Airflow pipeline</li>
+          <li><b>Press</b> fine-tuned model</li>
+        </ul>
+        <div class="tc-links">
+          <a class="quiet-link" href="/work/rag.html">Enterprise RAG <span aria-hidden="true">→</span></a>
+          <a class="quiet-link" href="/work/signals.html">Signal pipeline <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter" id="observatory" data-scene="observatory" aria-labelledby="ob-h">
+      <div class="title-card">
+        <p class="kicker">V · Explorations · Astronomy &amp; physics</p>
+        <h2 id="ob-h" class="tc-title">The Observatory</h2>
+        <p class="tc-sub">The same habits, pointed at the sky</p>
+        <p class="tc-text">The Kerr Black Hole Renderer is an experimental real-time renderer for a spinning black hole, written with Taichi on Apple Metal. The TESS Exoplanet Hunter searches TESS light curves for transiting planets with Box Least Squares: validated on a known planet, then run over a vetted batch of 25 targets.</p>
+        <p class="tc-note">The black hole and the dimming star on the map are illustrations, not output from either project.</p>
+        <div class="tc-links">
+          <a class="quiet-link" href="/work/kerr.html">Kerr renderer <span aria-hidden="true">→</span></a>
+          <a class="quiet-link" href="/work/tess.html">TESS hunter <span aria-hidden="true">→</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="chapter finale" id="write" data-scene="contact" aria-labelledby="wr-h">
+      <div class="title-card">
+        <p class="kicker">VI · Chicago, IL</p>
+        <h2 id="wr-h" class="tc-title">Write to me</h2>
+        <p class="tc-sub">About backend, platform and infrastructure work, or anything on this map.</p>
+        <div class="email-row">
+          <span class="email">nijgururaja12@gmail.com</span>
+          <button type="button" class="copy-btn">Copy</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="tc-links">
+          <a class="quiet-link" href="/resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href="https://linkedin.com/in/nijgururaj15" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="credits" id="credits" aria-labelledby="cr-h">
+      <div class="credits-inner">
+        <p class="cr-k">An atlas of systems, surveyed and built by</p>
+        <h2 id="cr-h" class="cr-name">Nijgururaj Ashtagi</h2>
+
+        <h3 class="cr-head">Experience</h3>
+        <dl class="cr-roll">
+          <div><dt>MindHub</dt><dd>Backend Engineer <i>· Feb 2026 – present</i></dd></div>
+          <div><dt>S3CURA Inc.</dt><dd>Founding Engineer <i>· Jan 2025 – Feb 2026</i></dd></div>
+        </dl>
+
+        <h3 class="cr-head">Education</h3>
+        <dl class="cr-roll">
+          <div><dt>Illinois Institute of Technology</dt><dd>M.S. Computer Science <i>· 2024 – 2026</i></dd></div>
+          <div><dt>Savitribai Phule Pune University</dt><dd>B.E. Computer Science, Honours in Data Science <i>· 2020 – 2024</i></dd></div>
+        </dl>
+
+        <h3 class="cr-head">Publication</h3>
+        <dl class="cr-roll">
+          <div><dt>Springer ICDSA 2024</dt><dd>Image-to-text captioning with transfer learning <i>· co-author</i></dd></div>
+        </dl>
+
+        <h3 class="cr-head">Tools of the trade</h3>
+        <dl class="cr-roll small">
+          <div><dt>Languages</dt><dd>Python, SQL, TypeScript, JavaScript</dd></div>
+          <div><dt>Backend</dt><dd>FastAPI, REST, AsyncIO, WebSockets, SSE, Pydantic, OAuth2, JWT</dd></div>
+          <div><dt>Cloud &amp; infrastructure</dt><dd>ECS, Lambda, EC2, S3, SQS, DynamoDB, ECR, CloudWatch, IAM, Terraform, Docker, GitHub Actions</dd></div>
+          <div><dt>AI &amp; data</dt><dd>LLM integration, RAG, embeddings, vector search, LlamaIndex, Hugging Face, PyTorch, TensorFlow</dd></div>
+          <div><dt>Data stores</dt><dd>PostgreSQL, DynamoDB, OpenSearch, Redis, FAISS</dd></div>
+          <div><dt>Systems</dt><dd>Linux, systemd, edge computing, RTSP, WebRTC, HLS</dd></div>
+        </dl>
+
+        <h3 class="cr-head">What I owe the people who use it</h3>
+        <dl class="cr-roll small">
+          <div><dt>Reliability</dt><dd>If someone plans their day around a tool, it should be there when they open it.</dd></div>
+          <div><dt>Clarity about their data</dt><dd>People should know where their footage, documents and card details go, and who can see them.</dd></div>
+          <div><dt>Honest limits</dt><dd>An AI answer should show what it was based on and say when it doesn’t know.</dd></div>
+          <div><dt>A way out</dt><dd>Cancelling, exporting and deleting should be as easy as signing up.</dd></div>
+        </dl>
+
+        <h3 class="cr-head">Correspondence</h3>
+        <div class="email-row">
+          <span class="email">nijgururaja12@gmail.com</span>
+          <button type="button" class="copy-btn">Copy</button>
+          <span class="copy-status" role="status" aria-live="polite"></span>
+        </div>
+        <div class="cr-links">
+          <a class="quiet-link" href="/resume.pdf" download>Résumé <span aria-hidden="true">↓</span></a>
+          <a class="quiet-link" href="https://linkedin.com/in/nijgururaj15" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a>
+          <a class="quiet-link" href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <p class="cr-fin" aria-hidden="true">FIN</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <span>© 2026 Nijgururaj Ashtagi · Chicago, IL</span>
+    <span>The map, its machines and its lettering are drawn in code.</span>
+    <a href="#prologue">Back to the top ↑</a>
+  </footer>
+</body>
+</html>

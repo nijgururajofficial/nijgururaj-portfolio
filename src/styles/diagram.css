@@ -1,0 +1,29 @@
+/* Animated system diagrams on the case pages, inked in brass on a dark plate. */
+.dg { font-family: var(--body); overflow: visible; }
+.dg .edge { fill: none; stroke: rgb(201 164 106 / 0.22); stroke-width: 1.5; transition: opacity 0.35s, stroke 0.35s; }
+.dg .edge.ctl { stroke-dasharray: 4 5; }
+.dg .edge.on { stroke: rgb(226 196 140 / 0.75); }
+.dg .node { transition: opacity 0.35s var(--ease); }
+.dg .node[data-part] { cursor: default; }
+.dg .body { stroke: rgb(201 164 106 / 0.28); stroke-width: 1; transition: stroke 0.3s; }
+.dg .node.accent .body { stroke: rgb(226 196 140 / 0.85); }
+.dg .halo { fill: none; stroke: var(--brass); stroke-width: 6; opacity: 0; transition: opacity 0.35s; }
+.dg .node.accent .halo { opacity: 0.22; }
+.dg .node.on .halo { opacity: 0.45; }
+.dg .node.on .body { stroke: var(--brass-2); }
+.dg .glyph { fill: none; stroke: rgb(201 164 106 / 0.3); stroke-width: 1; }
+.dg .glyph-fill { fill: rgb(226 196 140 / 0.55); }
+.dg .label { fill: var(--ivory); font-weight: 600; }
+.dg .sub { fill: var(--ivory-3); font: 400 11.5px var(--mono); }
+.dg .badge circle { fill: var(--night); stroke: rgb(201 164 106 / 0.7); transition: fill 0.25s, stroke 0.25s; }
+.dg .badge text { fill: var(--brass-2); font: 600 12px var(--title); transition: fill 0.25s; }
+.dg .node.on .badge circle { fill: var(--brass); stroke: var(--brass); }
+.dg .node.on .badge text { fill: var(--night); }
+.dg .group rect { fill: rgb(201 164 106 / 0.03); stroke: rgb(201 164 106 / 0.2); stroke-dasharray: 5 5; }
+.dg .group text { fill: var(--brass); font: 600 11px var(--title); letter-spacing: 0.16em; }
+.dg[data-focus] .node:not(.on) { opacity: 0.28; }
+.dg[data-focus] .edge:not(.on) { opacity: 0.18; }
+.dg[data-focus] .group { opacity: 0.5; }
+.dg.compact .label { font-size: 15px; }
+/* on narrow screens the diagram scrolls sideways; a soft edge says there is more */
+.diagram.scrolls:not(.at-end) { mask-image: linear-gradient(90deg, #000 78%, transparent); -webkit-mask-image: linear-gradient(90deg, #000 78%, transparent); }

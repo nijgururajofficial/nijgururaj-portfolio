@@ -1,0 +1,47 @@
+<article class="case" data-case-id="tess">
+  <header class="wrap case-hero">
+    <a class="back-link" href="/#observatory">← Back to the atlas</a>
+    <p class="eyebrow">Exploration · Astronomy</p>
+    <{{H1}} class="case-title" id="case-title-tess">Finding planets in <em>noisy light</em></{{H1}}>
+    <p class="case-lede">A Python pipeline that searches TESS light curves for transiting planets with Lightkurve and Box Least Squares.</p>
+    <dl class="case-facts">
+      <div><dt>Method</dt><dd>Box Least Squares</dd></div>
+      <div><dt>Validation</dt><dd>A known planet</dd></div>
+      <div><dt>Batch</dt><dd>25 targets, vetted</dd></div>
+      <div><dt>Stack</dt><dd>Python · Lightkurve</dd></div>
+    </dl>
+  </header>
+
+  <figure class="wrap case-viz">
+    <div class="stage">
+      <canvas class="tess-canvas" role="img" aria-label="An illustrative TESS light curve: flat, noisy brightness over 27 days with four short dips. Folding at the 6.9-day period stacks the dips into one transit shape."></canvas>
+      <button type="button" class="viz-toggle" aria-pressed="false">Fold at P = 6.9 d</button>
+      <span class="viz-note">Illustrative data · 27-day sector</span>
+    </div>
+  </figure>
+
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <{{H2}}>The project</{{H2}}>
+      <p>When a planet crosses in front of its star, it blocks a small fraction of the light. TESS, NASA’s Transiting Exoplanet Survey Satellite, records the brightness of stars across its field of view, and a transit shows up as a shallow dip that repeats once per orbit.</p>
+      <p>I wrote a Python pipeline that pulls TESS light curves with Lightkurve and searches them for periodic transits with Box Least Squares. I validated it against a known planet first, then ran it on a batch of 25 targets and applied candidate-vetting filters to the results.</p>
+    </section>
+    <section class="case-sec">
+      <{{H2}}>How BLS works</{{H2}}>
+      <ol class="steps">
+        <li><span><b>Fetch</b> the light curve for a target star.</span></li>
+        <li><span><b>Search</b> many trial periods, fitting a flat-bottomed box to each.</span></li>
+        <li><span><b>Fold</b> the curve at the strongest period so every transit lines up.</span></li>
+        <li><span><b>Vet</b> the candidate with filters before believing it.</span></li>
+      </ol>
+    </section>
+    <section class="case-sec">
+      <{{H2}}>The sector</{{H2}}>
+      <figure class="card plate plot">
+        <div class="scroll-x"><svg class="plot-wide" viewBox="0 0 680 250" data-lc="raw" role="img" aria-label="Illustrative light curve over 27 days. Brightness is flat and noisy, with four short, equal dips about 6.9 days apart. The second dip is circled."></svg></div>
+        <figcaption>One 27-day sector. Four dips repeat every 6.9 days. The gap near day 14 is where TESS pauses observing to send data to Earth.</figcaption>
+      </figure>
+      <p class="case-note">The plots on this page are illustrative, drawn to show the method. They are not output from a specific target. <a class="case-link" href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+    </section>
+  </div>
+</article>

@@ -1,0 +1,92 @@
+/* Map mode: added by JS only once WebGL (or poster mode) is confirmed. */
+html.map { scroll-snap-type: y proximity; }
+html.map .map-only { display: block; }
+
+html.map #stage {
+  display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0;
+  opacity: 0; transition: opacity 0.9s var(--ease);
+}
+html.map.stage-ready #stage { opacity: 1; }
+html.map body::before {
+  content: ""; position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background: radial-gradient(120% 90% at 50% 45%, transparent 55%, rgb(15 17 21 / 0.75) 100%);
+}
+html.map .tags { display: block; position: fixed; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+html.map .veil {
+  display: block; position: fixed; inset: 0; z-index: 30; pointer-events: none;
+  background: var(--ground); opacity: 0; transition: opacity 0.16s linear;
+}
+html.map .veil.on { opacity: 1; }
+
+html.map .hud { position: fixed; left: 0; right: 0; }
+html.map main { position: relative; z-index: 2; }
+html.map .realm { position: relative; min-height: 240vh; padding: 0; border: 0; padding-left: var(--gutter-l); padding-right: var(--gutter-r); }
+html.map .realm-hero { min-height: 200vh; }
+html.map .realm-last { min-height: 190vh; }
+html.map .snap { display: block; position: absolute; left: 0; top: 18%; width: 1px; height: 1px; scroll-snap-align: start; }
+html.map .realm-hero .snap { top: 0; }
+
+html.map .realm-card {
+  position: sticky; top: calc(var(--hud-h) + 4vh);
+  width: var(--card-w); max-width: none; margin: 0;
+  max-height: calc(100vh - var(--hud-h) - 7vh); overflow-y: auto; overscroll-behavior: contain;
+  background: var(--glass); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  border: 1px solid var(--line); padding: 26px 26px 24px; gap: 14px;
+  scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent;
+}
+html.map .realm[data-side="right"] .realm-card { margin-left: auto; margin-right: var(--rail-w); }
+html.map .hero-card {
+  width: min(600px, 48vw); top: calc(var(--hud-h) + 10vh);
+  background: none; border: 0; -webkit-backdrop-filter: none; backdrop-filter: none; padding: 0;
+}
+html.map .hero-card h1 { font-size: clamp(44px, 5.6vw, 84px); }
+html.map .meridian-card { width: min(780px, 58vw); }
+html.map .meridian-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+html.map .foot { z-index: 3; }
+
+/* labels pinned to parts of the 3D diagram; styled like the cards' chips so both read as one figure */
+.tag {
+  position: absolute; left: 0; top: 0; display: flex; align-items: center; gap: 7px;
+  font: 500 10.5px/1 var(--mono); letter-spacing: 0.06em; color: var(--muted);
+  background: rgb(23 26 32 / 0.82); border: 1px solid var(--line-strong); border-radius: 2px; padding: 4px 7px;
+  white-space: nowrap; opacity: 0; transition: opacity 0.35s, border-color 0.25s, color 0.25s; will-change: transform;
+}
+.tag.minor { background: none; border-color: transparent; padding: 2px 0; color: var(--faint); text-shadow: 0 0 6px var(--ground); }
+.tag.minor::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: var(--line-strong); flex: none; }
+.tag.on { opacity: 1; }
+.tag.hot { border-color: var(--accent); color: var(--text); }
+
+/* poster mode: art-directed stills instead of live WebGL */
+html.poster .posters { display: block; position: fixed; inset: 0; z-index: 0; }
+.posters picture { position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s var(--ease); }
+.posters picture.on { opacity: 1; }
+.posters img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+/* portrait: cards become bottom sheets, the monument takes the upper part of the screen */
+@media (max-aspect-ratio: 11/10) {
+  html.map .realm-card,
+  html.map .realm[data-side="right"] .realm-card,
+  html.map .hero-card,
+  html.map .meridian-card {
+    width: auto; margin: 0;
+    top: var(--sheet-top, 52vh);
+    max-height: calc(100vh - var(--sheet-top, 52vh) - 10px);
+    padding: 20px 18px 18px;
+    background: var(--glass); border: 1px solid var(--line);
+    -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  html.map .hero-card h1 { font-size: clamp(36px, 10vw, 54px); }
+  html.map .realm-facts li { font-size: 14px; }
+  /* sheets stay short on phones; the full facts are in the case study and the read view */
+  html.map .realm:not(.realm-last) .entry .chips,
+  html.map .realm:not(.realm-last) .realm-card > .chips,
+  html.map .hero-hint { display: none; }
+  html.map .hero-card { gap: 14px; }
+  /* padding, not a card margin: a margin would collapse through the section and move it instead */
+  html.map .realm-last { padding-top: 100vh; }
+  html.map .realm-last .realm-card { position: relative; top: auto; max-height: none; }
+  html.map .meridian-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-aspect-ratio: 11/10) and (max-height: 700px) {
+  html.map .hero-sum { display: none; }
+}

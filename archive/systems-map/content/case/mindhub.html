@@ -1,0 +1,32 @@
+<article class="case" data-case-id="mindhub">
+  <header class="case-head">
+    <p class="case-k">01 · AI platform</p>
+    <{{H1}} class="case-title" id="case-title-mindhub">MindHub</{{H1}}>
+    <p class="case-meta">Backend Engineer · February 2026 – present · Chicago, IL</p>
+    <p class="case-lede">I architected and built a production AI platform, from the first service through deployment and day-to-day operations.</p>
+  </header>
+
+  <section class="case-sec">
+    <{{H2}}>Shape of the system</{{H2}}>
+    <figure class="sketch">
+      <div class="scroll-x"><svg class="dg" viewBox="0 0 440 200" data-diagram="mindhub" role="img" aria-label="Sketch: a client calls an async FastAPI service on ECS Fargate, which calls an AI gateway that fans out to OpenAI, Gemini, Anthropic and Bedrock and streams back. The service also queries OpenSearch with BM25 and HNSW, and uses Stripe for billing."></svg></div>
+      <figcaption>Rough sketch of the main request paths.</figcaption>
+    </figure>
+  </section>
+
+  <section class="case-sec">
+    <{{H2}}>What I built</{{H2}}>
+    <ul class="case-list">
+      <li>Architected and built the platform on an asynchronous FastAPI backend deployed on AWS ECS Fargate.</li>
+      <li>Built a provider-agnostic AI gateway across OpenAI, Gemini, Anthropic and Amazon Bedrock, with real-time streaming.</li>
+      <li>Implemented hybrid search in OpenSearch, combining BM25 with HNSW vector search for document retrieval.</li>
+      <li>Built authentication, entitlements and Stripe billing to support onboarding and subscriptions.</li>
+      <li>Automated cloud infrastructure and deployment workflows with Terraform, ECS, ECR and GitHub Actions.</li>
+    </ul>
+  </section>
+
+  <section class="case-sec">
+    <{{H2}}>Stack</{{H2}}>
+    <ul class="chips"><li>Python</li><li>FastAPI</li><li>AsyncIO</li><li>Server-Sent Events</li><li>AWS ECS Fargate</li><li>ECR</li><li>OpenSearch</li><li>Stripe</li><li>Terraform</li><li>GitHub Actions</li></ul>
+  </section>
+</article>

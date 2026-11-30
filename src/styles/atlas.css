@@ -1,0 +1,124 @@
+/*
+  Two layouts from one DOM. By default (no JS, no WebGL, ?view=read) the chapters read as a plain
+  page. With html.gl the canvas sits behind tall chapters and each title card holds still while
+  the camera flies.
+*/
+
+/* ---------- chapters and title cards (plain layout) ---------- */
+main { position: relative; z-index: 3; }
+.chapter { position: relative; padding: 18vh var(--gutter-r) 6vh var(--gutter-l); }
+.chapter + .chapter { border-top: 1px solid var(--rule); padding-top: 10vh; }
+.title-card { position: relative; max-width: 620px; margin-inline: auto; display: grid; gap: 14px; justify-items: start; }
+.title-card.center { justify-items: center; text-align: center; max-width: 900px; }
+.tc-title {
+  margin: 0; font: 600 clamp(44px, 6vw, 92px)/0.95 var(--title); letter-spacing: 0.03em; color: var(--ivory);
+  text-shadow: 0 2px 30px rgb(0 0 0 / 0.55);
+}
+.center .tc-title { font-size: clamp(46px, 8.4vw, 132px); letter-spacing: 0.05em; }
+.tc-sub { margin: 0; font: italic 500 clamp(20px, 2vw, 26px)/1.3 var(--serif); color: var(--ivory-2); }
+.center .tc-sub { max-width: 34ch; }
+.tc-text { margin: 4px 0 0; max-width: 46ch; font-size: 18px; line-height: 1.6; color: var(--ivory); }
+.tc-note { margin: 0; max-width: 46ch; font: italic 500 16px/1.4 var(--serif); color: var(--ivory-3); }
+.tc-key {
+  display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 2px 0 0; padding: 12px 0 0; list-style: none;
+  border-top: 1px solid var(--rule); font: 400 12.5px/1.5 var(--mono); color: var(--ivory-2);
+}
+.tc-key b { font-weight: 500; color: var(--brass-2); margin-right: 0.4em; letter-spacing: 0.06em; text-transform: uppercase; }
+.tc-links { display: flex; flex-wrap: wrap; gap: 10px 26px; margin-top: 6px; }
+.tc-cue { margin: 18px 0 0; font: 500 12px/1 var(--mono); letter-spacing: 0.24em; text-transform: uppercase; color: var(--ivory-3); }
+.tc-cue span { display: inline-block; animation: drift 2.4s var(--ease) infinite; }
+@keyframes drift { 50% { transform: translateY(5px); } }
+
+/* the map, its labels and the chapter rail only exist in the immersive layout */
+.atlas, .atlas-tags, .loading, .chapters { display: none; }
+
+/* ---------- immersive layout ---------- */
+.gl .atlas { display: block; position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; transition: opacity 1.8s var(--ease); }
+.gl .atlas.ready { opacity: 1; }
+.gl .atlas-tags { display: block; position: fixed; inset: 0; z-index: 2; pointer-events: none; overflow: hidden; }
+.atlas-tag {
+  position: absolute; left: 0; top: 0; display: flex; flex-direction: column; align-items: center;
+  font: 600 14px/1 var(--title); letter-spacing: 0.16em; color: var(--ivory); white-space: nowrap;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 0.95), 0 0 16px rgb(10 8 6 / 0.95);
+  opacity: 0; transition: opacity 0.6s var(--ease);
+}
+.atlas-tag::after { content: ""; width: 1px; height: 18px; margin-top: 6px; background: linear-gradient(var(--brass-2), transparent); }
+.atlas-tag.small { font-size: 12.5px; color: var(--ivory-2); }
+.atlas-tag.on { opacity: 1; }
+.gl .loading {
+  display: grid; position: fixed; inset: 0; z-index: 1; place-items: end center; padding-bottom: 20vh; margin: 0; pointer-events: none;
+  font: italic 500 19px/1 var(--serif); color: var(--ivory-3); letter-spacing: 0.04em; transition: opacity 0.8s;
+}
+.gl.atlas-ready .loading { opacity: 0; }
+
+.gl .chapters {
+  display: grid; position: fixed; left: 50%; bottom: max(16px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); z-index: 20;
+  gap: 8px; justify-items: center; transition: opacity 0.5s, visibility 0.5s;
+}
+.gl .chapters.away { opacity: 0; visibility: hidden; }
+.chapters ol { display: flex; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.chapters a { display: inline-flex; align-items: baseline; gap: 8px; padding: 8px 10px; text-decoration: none; color: var(--ivory-3); transition: color 0.4s; text-shadow: 0 1px 8px rgb(0 0 0 / 0.9); }
+.chapters .rn { font: 600 15px/1 var(--title); letter-spacing: 0.08em; }
+.chapters .cn { font: italic 500 16px/1 var(--serif); max-width: 0; overflow: hidden; white-space: nowrap; transition: max-width 0.6s var(--ease); }
+.chapters a:hover { color: var(--ivory-2); }
+.chapters a[aria-current="step"] { color: var(--ivory); }
+.chapters a[aria-current="step"] .cn { max-width: 11em; }
+.chapters-bar { width: min(360px, 70vw); height: 1px; background: var(--rule); position: relative; overflow: hidden; }
+.chapters-bar i { position: absolute; inset: 0; background: var(--brass-2); transform-origin: left; transform: scaleX(var(--p, 0)); }
+@media (max-width: 560px) { .chapters a { padding: 8px 7px; } .chapters a[aria-current="step"] .cn { max-width: 8.5em; } }
+
+.gl .chapter { min-height: 300vh; padding: 0 var(--gutter-r) 0 var(--gutter-l); border: 0; }
+.gl .chapter.prologue { min-height: 230vh; }
+.gl .chapter.finale { min-height: 220vh; }
+.gl .title-card {
+  position: sticky; top: max(92px, calc(50vh - var(--card-h, 420px) / 2));
+  margin: 0 0 0 clamp(0px, 5vw, 96px); max-width: 540px;
+  opacity: var(--show, 0); transform: translateY(calc((1 - var(--show, 0)) * 28px));
+  pointer-events: none;
+}
+.gl .title-card[data-visible] { pointer-events: auto; }
+.gl .title-card:focus-within { opacity: 1; transform: none; }
+.gl .title-card::before {
+  content: ""; position: absolute; inset: -22% -46% -26% -34%; z-index: -1; pointer-events: none;
+  background: radial-gradient(closest-side, rgb(10 8 6 / 0.86), rgb(10 8 6 / 0.6) 58%, transparent);
+}
+.gl .title-card.center { margin-inline: auto; top: max(110px, 17vh); max-width: 900px; }
+.gl .title-card.center::before { inset: -36% -14% -50%; background: radial-gradient(closest-side, rgb(10 8 6 / 0.7), rgb(10 8 6 / 0.35) 60%, transparent); }
+
+/* portrait: the camera keeps the upper part of the screen, the card becomes a sheet along the bottom */
+@media (max-aspect-ratio: 1/1) {
+  .gl .title-card { top: max(70px, calc(100svh - 86px - var(--card-h, 50svh))); margin: 0; max-width: none; gap: 10px; }
+  .gl .title-card::before { inset: -56px calc(-1 * var(--gutter-l)) -240px; background: linear-gradient(transparent, rgb(10 8 6 / 0.88) 64px, rgb(10 8 6 / 0.95)); }
+  .gl .title-card.center { top: 13vh; }
+  .gl .title-card.center::before { inset: -30% -10% -40%; background: radial-gradient(closest-side, rgb(10 8 6 / 0.75), transparent); }
+  .gl .tc-title { font-size: clamp(38px, 11vw, 64px); }
+  .gl .center .tc-title { font-size: clamp(40px, 12.5vw, 80px); }
+  .gl .tc-sub { font-size: 19px; }
+  .gl .tc-text { font-size: 16px; line-height: 1.5; }
+  .gl .tc-key { display: none; }
+}
+
+/* ---------- end credits ---------- */
+.credits {
+  position: relative; z-index: 4; background: var(--night);
+  padding: 22vh var(--gutter-r) 14vh var(--gutter-l);
+  border-top: 1px solid var(--rule);
+}
+.gl .credits { box-shadow: 0 -40vh 40vh -10vh var(--night); border-top-color: transparent; }
+.credits-inner { max-width: 980px; margin-inline: auto; display: grid; gap: 22px; justify-items: center; text-align: center; }
+.cr-k { margin: 0; font: italic 500 22px/1.3 var(--serif); color: var(--ivory-2); }
+.cr-name { margin: 0 0 4vh; font: 600 clamp(42px, 7vw, 104px)/1 var(--title); letter-spacing: 0.06em; }
+.cr-head { margin: 9vh 0 1.5vh; font: 500 12px/1 var(--mono); letter-spacing: 0.28em; text-transform: uppercase; color: var(--brass); }
+.cr-roll { width: 100%; margin: 0; display: grid; gap: 16px; }
+.cr-roll > div { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; align-items: baseline; }
+.cr-roll dt { text-align: right; font: 600 clamp(15px, 1.5vw, 18px)/1.35 var(--title); letter-spacing: 0.14em; color: var(--ivory-2); }
+.cr-roll dd { margin: 0; text-align: left; font-size: clamp(16px, 1.5vw, 19px); line-height: 1.45; color: var(--ivory); }
+.cr-roll dd i { color: var(--ivory-3); }
+.cr-roll.small dd { font-size: 16.5px; color: var(--ivory-2); }
+.cr-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px 32px; margin-top: 8px; }
+.credits .email-row { justify-content: center; }
+.cr-fin { margin: 14vh 0 0; font: 600 18px/1 var(--title); letter-spacing: 0.5em; color: var(--ivory-3); padding-left: 0.5em; }
+@media (max-width: 640px) {
+  .cr-roll > div { grid-template-columns: minmax(0, 1fr); gap: 4px; }
+  .cr-roll dt, .cr-roll dd { text-align: center; }
+}

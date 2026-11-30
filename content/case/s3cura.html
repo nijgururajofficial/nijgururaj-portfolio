@@ -1,0 +1,35 @@
+<article class="case" data-case-id="s3cura">
+  <header class="wrap case-hero">
+    <a class="back-link" href="/#s3cura">← Back to the atlas</a>
+    <p class="eyebrow">Case study · S3CURA Inc.</p>
+    <{{H1}} class="case-title" id="case-title-s3cura">Cloud and edge systems for <em>video</em></{{H1}}>
+    <p class="case-lede">As founding engineer, I built the backend, cloud infrastructure and deployment systems for a distributed edge-computing video platform.</p>
+    <dl class="case-facts">
+      <div><dt>Role</dt><dd>Founding Engineer</dd></div>
+      <div><dt>When</dt><dd>Jan 2025 – Feb 2026</dd></div>
+      <div><dt>Where</dt><dd>Chicago, IL</dd></div>
+      <div><dt>Core</dt><dd>RTSP · WebRTC · AWS</dd></div>
+    </dl>
+  </header>
+
+  <figure class="wrap case-viz">
+    <div class="viz-frame"><div class="diagram" data-diagram="s3cura" role="img" aria-label="Diagram: cameras stream RTSP video to Linux edge devices running Docker and systemd. The devices publish events to SQS in the cloud, where forensics workers process them and keep state in DynamoDB. A playback service serves WebRTC and HLS to viewers, and a provisioning service pushes over-the-air updates back to the devices."></div></div>
+    <figcaption class="legend"><span><i class="data"></i>Video</span><span><i class="req"></i>Events and jobs</span><span><i class="ctl"></i>OTA updates</span></figcaption>
+  </figure>
+
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <{{H2}}>What I built</{{H2}}>
+      <ol class="points" data-for="s3cura">
+        <li data-part="1"><span class="num">1</span><div><b>Secure video ingestion and playback</b><span>Pipelines that take RTSP in from cameras and serve WebRTC and HLS out to viewers.</span></div></li>
+        <li data-part="2"><span class="num">2</span><div><b>An edge fleet you can manage remotely</b><span>Remote provisioning and over-the-air deployment for Linux edge devices, with Docker and systemd.</span></div></li>
+        <li data-part="3"><span class="num">3</span><div><b>Asynchronous cloud pipelines</b><span>Video forensics and cloud-edge synchronization built on SQS and DynamoDB.</span></div></li>
+      </ol>
+      <p>I also worked directly with customers and cross-functional teams to turn requirements into deployed features.</p>
+    </section>
+    <section class="case-sec">
+      <{{H2}}>Stack</{{H2}}>
+      <ul class="chips"><li>Python</li><li>RTSP</li><li>WebRTC</li><li>HLS</li><li>Docker</li><li>systemd</li><li>Linux</li><li>SQS</li><li>DynamoDB</li></ul>
+    </section>
+  </div>
+</article>

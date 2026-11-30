@@ -1,0 +1,41 @@
+<article class="case" data-case-id="kerr">
+  <header class="wrap case-hero">
+    <a class="back-link" href="/#observatory">← Back to the atlas</a>
+    <p class="eyebrow">Exploration · Graphics</p>
+    <{{H1}} class="case-title" id="case-title-kerr">What happens to light <em>near the edge</em>?</{{H1}}>
+    <p class="case-lede">The Kerr Black Hole Renderer is an experimental real-time renderer for a rotating black hole scene, written in Python with Taichi and running on the GPU through Apple Metal.</p>
+    <dl class="case-facts">
+      <div><dt>Status</dt><dd>Experimental</dd></div>
+      <div><dt>Stack</dt><dd>Python · Taichi · Apple Metal</dd></div>
+    </dl>
+  </header>
+
+  <figure class="wrap case-viz">
+    <div class="stage">
+      <canvas class="bh-canvas" role="img" aria-label="A live render of a black hole. Light from the glowing accretion disk bends over and under the dark shadow, and the side moving toward you is brighter and bluer."></canvas>
+      <span class="viz-note"><span class="live" aria-hidden="true"></span>Live WebGL sketch · drag to orbit</span>
+    </div>
+    <figcaption class="legend"><span>A browser sketch of a non-spinning hole, made for this page. The renderer itself handles the spinning (Kerr) case.</span></figcaption>
+  </figure>
+
+  <div class="wrap case-body">
+    <section class="case-sec">
+      <{{H2}}>Light near the edge</{{H2}}>
+      <p>Close to a black hole, light stops travelling in straight lines. For a non-spinning hole there is a radius, 1.5 times the event horizon, where light can circle in an unstable orbit. Light that passes outside it escapes and light that passes inside falls in. Seen from far away, that boundary is the edge of the shadow.</p>
+      <p>Spin changes the picture. A rotating, or Kerr, black hole drags spacetime around with it. Light moving with the spin can orbit closer than light moving against it, so the shadow flattens on one side and shifts sideways. Drag the spin below to see it.</p>
+    </section>
+    <section class="case-sec">
+      <{{H2}}>The shadow and spin</{{H2}}>
+      <figure class="card plate kerr-fig">
+        <canvas class="kerr-canvas" width="480" height="480" role="img" aria-label="Black hole shadow outline at spin 0.90."></canvas>
+        <div class="kerr-ctl">
+          <label for="kerr-spin">Spin <i>a/M</i></label>
+          <input type="range" id="kerr-spin" min="0" max="0.99" step="0.01" value="0.9">
+          <output for="kerr-spin" class="kerr-out">0.90</output>
+        </div>
+        <figcaption>The shadow a distant observer in the hole’s equatorial plane would see, from Bardeen’s photon-orbit equations. The dashed circle is a non-spinning hole, radius √27 M.</figcaption>
+      </figure>
+      <p class="case-note"><a class="case-link" href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+    </section>
+  </div>
+</article>

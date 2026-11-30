@@ -1,0 +1,29 @@
+/*
+  The atlas: candlelit walnut and parchment, brass and ink. Engraved small caps for names,
+  a book face for reading, a mono for coordinates. One warm dark look by design.
+*/
+:root {
+  color-scheme: dark;
+
+  --night: #0a0806;
+  --ink: #120e0a;
+  --panel: #16110c;
+  --rule: rgb(201 164 106 / 0.22);
+  --rule-2: rgb(201 164 106 / 0.4);
+  --ivory: #f1e6cf;
+  --ivory-2: #cdbd9f;
+  --ivory-3: #9e8f75;
+  --brass: #c9a46a;
+  --brass-2: #e2c48c;
+  --ember: #ff9a52;
+  --parchment: #e4d3ae;
+
+  --title: "Cormorant SC", "Cormorant Garamond Variable", Georgia, serif;
+  --serif: "Cormorant Garamond Variable", "EB Garamond Variable", Georgia, serif;
+  --body: "EB Garamond Variable", Georgia, "Times New Roman", serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  --gutter-l: max(20px, env(safe-area-inset-left, 0px));
+  --gutter-r: max(20px, env(safe-area-inset-right, 0px));
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}

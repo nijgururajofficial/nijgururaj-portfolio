@@ -1,0 +1,106 @@
+/* Default layout: the simple read view. It is also what visitors without JS or WebGL get. */
+#stage, .posters, .tags, .veil { display: none; }
+
+.realm {
+  padding-block: 56px;
+  padding-left: var(--gutter-l); padding-right: var(--gutter-r);
+  border-top: 1px solid var(--line);
+}
+.snap { display: none; }
+.realm-card { max-width: 760px; margin-inline: auto; display: grid; gap: 16px; }
+
+.realm-k {
+  display: flex; align-items: center; gap: 12px; margin: 0;
+  font: 400 12px/1.2 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted);
+}
+.realm-n {
+  color: var(--accent); font-weight: 500;
+  padding-right: 12px; border-right: 1px solid var(--line-strong);
+}
+.realm-card h2 {
+  font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 96;
+  font-size: clamp(32px, 4vw, 44px); line-height: 1.04; letter-spacing: -0.015em; margin: 0; color: var(--text);
+}
+.realm-role { margin: -6px 0 0; font: 400 12.5px/1.5 var(--mono); color: var(--muted); letter-spacing: 0.02em; }
+.realm-sum { margin: 0; color: var(--text); font-size: 16.5px; line-height: 1.6; max-width: 60ch; }
+.realm-facts { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
+.realm-facts li { position: relative; padding-left: 20px; color: var(--muted); font-size: 15px; line-height: 1.55; transition: color 0.2s; }
+.realm-facts li::before { content: ""; position: absolute; left: 2px; top: 0.72em; width: 8px; height: 1px; background: var(--accent); }
+.realm-facts.parts li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; padding-left: 0; cursor: default; }
+.realm-facts.parts li::before { content: none; }
+.realm-facts b { color: var(--text); font-weight: 600; }
+
+/* numbered badges tie a card line to the matching numbered label in the 3D diagram */
+.num {
+  display: inline-grid; place-items: center; flex: none;
+  width: 18px; height: 18px; margin-top: 0.15em; border-radius: 50%;
+  border: 1px solid var(--accent); color: var(--accent);
+  font: 600 10px/1 var(--mono); font-variant-numeric: tabular-nums;
+  transition: background-color 0.2s, color 0.2s;
+}
+.tag .num { width: 16px; height: 16px; margin: 0; font-size: 9.5px; }
+[data-part].hot, [data-part]:hover { color: var(--text); }
+[data-part].hot .num, [data-part]:hover .num, .tag.hot .num { background: var(--accent); color: var(--ground); }
+html:not(.map) .realm-facts .num { border-color: var(--line-strong); color: var(--muted); }
+.entry h3 { display: flex; align-items: center; gap: 10px; }
+.entry h3 .num { margin-top: 0; }
+.realm-card .btn-case { justify-self: start; margin-top: 4px; }
+
+.entry { display: grid; gap: 10px; padding-top: 16px; border-top: 1px solid var(--line); }
+.entry h3 { margin: 0; font: 400 22px/1.2 var(--display); letter-spacing: -0.01em; color: var(--text); }
+.entry p { margin: 0; color: var(--muted); font-size: 15px; max-width: 60ch; }
+.ethics summary {
+  display: flex; gap: 10px; align-items: flex-start;
+  cursor: pointer; list-style: none; font: italic 400 19px/1.35 var(--display); color: var(--text);
+  text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 6px; text-decoration-thickness: 1px;
+}
+.ethics summary::-webkit-details-marker { display: none; }
+.ethics-tag { font: normal 400 11.5px/1 var(--mono); letter-spacing: 0.08em; color: var(--muted); margin-right: 8px; text-decoration: none; display: inline-block; }
+.ethics[open] summary { margin-bottom: 6px; }
+
+/* hero */
+.realm-hero { border-top: 0; padding-block: 40px 64px; }
+.hero-card { gap: 20px; }
+.hero-name { margin: 0; font: 400 12px/1.4 var(--mono); letter-spacing: 0.14em; text-transform: uppercase; color: var(--faint); }
+.hero-card h1 {
+  margin: 0; font-family: var(--display); font-weight: 300; font-variation-settings: "opsz" 144;
+  font-size: clamp(44px, 6.4vw, 88px); line-height: 0.98; letter-spacing: -0.025em; color: var(--text);
+}
+.hero-card h1 span {
+  display: block; margin-top: 14px; font-style: italic; font-size: 0.42em; line-height: 1.15; letter-spacing: -0.01em;
+  color: var(--muted);
+}
+.hero-sum { margin: 0; font-size: clamp(16px, 1.4vw, 18px); color: var(--muted); max-width: 50ch; }
+.hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+.hero-hint { margin: 0; font: 400 12px/1.5 var(--mono); color: var(--faint); }
+
+/* meridian */
+.meridian-grid { display: grid; gap: 28px; }
+.mg-block { display: grid; gap: 12px; align-content: start; min-width: 0; }
+.mg-block h3 {
+  margin: 0; padding-top: 12px; border-top: 1px solid var(--line);
+  font: 500 11px/1 var(--mono); letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted);
+}
+.mg-block h3 + * { margin-top: 2px; }
+.mg-p { margin: 0 0 8px; color: var(--muted); font-size: 15px; }
+.creds, .matrix { margin: 0; display: grid; gap: 10px; }
+.creds div { display: grid; gap: 2px; }
+.creds dt { font: 400 17px/1.3 var(--display); color: var(--text); }
+.creds dd { margin: 0; font: 400 12.5px/1.5 var(--mono); color: var(--muted); }
+.matrix div { display: grid; grid-template-columns: 7.5rem minmax(0, 1fr); gap: 12px; font-size: 14px; }
+.matrix dt { font: 500 11px/1.9 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--faint); }
+.matrix dd { margin: 0; color: var(--muted); line-height: 1.55; }
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.email { font: 400 clamp(15px, 1.6vw, 18px)/1.3 var(--mono); color: var(--text); user-select: all; overflow-wrap: anywhere; }
+.copy-status { font: italic 400 15px/1 var(--display); color: var(--accent); }
+.links { list-style: none; margin: 6px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 24px; }
+.links a { color: var(--text); text-decoration: none; border-bottom: 1px solid var(--line-strong); padding-bottom: 3px; transition: border-color 0.25s; }
+.links a:hover { border-color: var(--accent); }
+
+@media (min-width: 900px) {
+  .meridian-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); }
+  .mg-contact { grid-column: 1 / -1; }
+}
+@media (max-width: 520px) {
+  .matrix div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+}

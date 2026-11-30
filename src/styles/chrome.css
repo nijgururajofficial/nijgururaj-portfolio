@@ -1,0 +1,41 @@
+/* The top bar, the footer and the copy-email row: shared by the atlas and the case pages. */
+
+/* ---------- HUD ---------- */
+.hud {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+  padding: max(18px, env(safe-area-inset-top, 0px)) var(--gutter-r) 22px var(--gutter-l);
+  background: linear-gradient(rgb(10 8 6 / 0.9) 35%, rgb(10 8 6 / 0));
+}
+/* case pages scroll plain text under the bar, so it gets a solid ground */
+.page .hud { padding-bottom: 16px; background: rgb(10 8 6 / 0.94); border-bottom: 1px solid var(--rule); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+.hud-name { font: 600 17px/1 var(--title); letter-spacing: 0.18em; color: var(--ivory); text-decoration: none; }
+.hud-links { display: flex; gap: 26px; }
+.hud-links a { font: 500 15px/1 var(--title); letter-spacing: 0.16em; color: var(--ivory-2); text-decoration: none; padding-block: 6px; transition: color 0.3s; }
+.hud-links a:hover { color: var(--ivory); }
+.hud-links .resume { color: var(--brass-2); border-bottom: 1px solid var(--rule-2); }
+@media (max-width: 560px) {
+  .hud-links { gap: 18px; }
+  .hud-links a:not(.resume):not(.contact-link) { display: none; }
+  .hud-name { font-size: 14px; letter-spacing: 0.14em; }
+}
+
+/* ---------- email ---------- */
+.email-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px; }
+.email { font: 500 clamp(16px, 1.8vw, 20px)/1.2 var(--mono); color: var(--ivory); user-select: all; overflow-wrap: anywhere; }
+.copy-btn {
+  font: 600 13px/1 var(--title); letter-spacing: 0.16em; color: var(--brass-2); background: none; cursor: pointer;
+  border: 1px solid var(--rule-2); padding: 9px 13px; transition: border-color 0.3s, color 0.3s;
+}
+.copy-btn:hover { color: var(--ivory); border-color: var(--brass-2); }
+.copy-status { font: italic 500 16px/1 var(--serif); color: var(--brass-2); min-height: 1em; }
+
+/* ---------- footer ---------- */
+.foot {
+  position: relative; z-index: 4; background: var(--night);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px 24px;
+  padding: 26px var(--gutter-r) max(26px, env(safe-area-inset-bottom, 0px)) var(--gutter-l);
+  border-top: 1px solid var(--rule); font: 400 12.5px/1.5 var(--mono); color: var(--ivory-3);
+}
+.foot a { color: var(--ivory-2); text-decoration: none; }
+.foot a:hover { color: var(--ivory); }

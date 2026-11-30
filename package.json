@@ -1,58 +1,36 @@
 {
-  "name": "nijgururaj-ashtagi-portfolio",
-  "version": "0.1.0",
-  "homepage": "https://nijgururaj-dev.tech/",
+  "name": "guru-clockwork-map",
   "private": true,
-  "dependencies": {
-    "@emailjs/browser": "^3.11.0",
-    "@emotion/react": "^11.11.0",
-    "@emotion/styled": "^11.11.0",
-    "@mui/icons-material": "^5.11.16",
-    "@mui/lab": "^5.0.0-alpha.130",
-    "@mui/material": "^5.13.1",
-    "@testing-library/jest-dom": "^5.16.4",
-    "@testing-library/react": "^13.1.1",
-    "@testing-library/user-event": "^13.5.0",
-    "dotenv": "^16.4.5",
-    "emailjs": "^4.0.2",
-    "gh-pages": "^6.1.1",
-    "react": "^18.0.0",
-    "react-dom": "^18.0.0",
-    "react-icons": "^4.3.1",
-    "react-router-dom": "^6.3.0",
-    "react-scripts": "^5.0.1",
-    "react-scroll": "^1.8.7",
-    "styled-components": "^5.3.5",
-    "typewriter-effect": "^2.19.0",
-    "web-vitals": "^2.1.4"
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Nijgururaj Ashtagi's portfolio: backend systems, live diagrams and WebGL explorations.",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "typecheck": "tsc --noEmit",
+    "screens": "node scripts/screens.ts",
+    "shots": "node scripts/atlas-shots.ts",
+    "og": "node scripts/og.ts",
+    "check:a11y": "node scripts/check-a11y.ts"
   },
   "devDependencies": {
-    "@babel/plugin-proposal-private-property-in-object": "^7.21.11"
+    "@axe-core/playwright": "4.14.0",
+    "@fontsource-variable/cormorant-garamond": "5.3.0",
+    "@fontsource-variable/eb-garamond": "5.3.0",
+    "@fontsource/cormorant-sc": "5.3.0",
+    "@fontsource/ibm-plex-mono": "5.3.0",
+    "@types/node": "24.19.2",
+    "@types/three": "0.187.0",
+    "playwright": "1.65.0",
+    "typescript": "7.0.2",
+    "vite": "8.3.6"
   },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject",
-    "predeploy": "npm run build",
-    "deploy": "gh-pages -d build"
+  "engines": {
+    "node": ">=23.6"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
-  },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "dependencies": {
+    "postprocessing": "6.39.6",
+    "three": "0.187.0"
   }
 }

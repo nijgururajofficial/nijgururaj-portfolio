@@ -1,0 +1,44 @@
+<article class="case" data-case-id="tess">
+  <header class="case-head">
+    <p class="case-k">04 · Explorations</p>
+    <{{H1}} class="case-title" id="case-title-tess">TESS Exoplanet Hunter</{{H1}}>
+    <p class="case-meta">Exploration · Python</p>
+    <p class="case-lede">Finding signals in noisy data.</p>
+  </header>
+
+  <figure class="plate plot">
+    <div class="scroll-x"><svg class="plot-wide" viewBox="0 0 680 250" data-lc="raw" role="img" aria-label="Illustrative light curve over 27 days. Brightness is flat and noisy, with four short, equal dips about 6.9 days apart. The second dip is circled."></svg></div>
+    <figcaption>One 27-day TESS sector. Four dips repeat every 6.9 days. The gap near day 14 is where TESS pauses observing to send data to Earth.</figcaption>
+  </figure>
+
+  <section class="case-sec">
+    <{{H2}}>The project</{{H2}}>
+    <p>When a planet crosses in front of its star, it blocks a small fraction of the light. TESS, NASA’s Transiting Exoplanet Survey Satellite, records the brightness of stars across its field of view, and a transit shows up as a shallow dip that repeats once per orbit.</p>
+    <p>I wrote a Python pipeline that pulls TESS light curves with Lightkurve and searches them for periodic transits with Box Least Squares. I validated it against a known planet first, then ran it on a batch of 25 targets and applied candidate-vetting filters to the results.</p>
+  </section>
+
+  <div class="case-split">
+    <section class="case-sec">
+      <{{H2}}>How a BLS search works</{{H2}}>
+      <ol class="steps">
+        <li><span><b>Fetch</b> the light curve for a target star.</span></li>
+        <li><span><b>Search</b> many trial periods, fitting a flat-bottomed box to each.</span></li>
+        <li><span><b>Fold</b> the curve at the strongest period so every transit lines up.</span></li>
+        <li><span><b>Vet</b> the candidate with filters before believing it.</span></li>
+      </ol>
+    </section>
+    <figure class="plate plot">
+      <svg viewBox="0 0 320 250" data-lc="fold" role="img" aria-label="Illustrative folded light curve. Points from all four dips stack into one box-shaped transit about six hours wide, with the fitted box model drawn over them."></svg>
+      <figcaption>Folded at the best period, the four dips stack into one transit shape. The line is the box model BLS fits.</figcaption>
+    </figure>
+  </div>
+
+  <dl class="facts-row">
+    <div><dt>Method</dt><dd>Box Least Squares</dd></div>
+    <div><dt>Validation</dt><dd>A known planet</dd></div>
+    <div><dt>Batch</dt><dd>25 targets, vetted</dd></div>
+    <div><dt>Stack</dt><dd>Python, Lightkurve</dd></div>
+  </dl>
+
+  <p class="case-note">The plots are illustrative, drawn to show the method. They are not output from a specific target. <a class="case-link" href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+</article>

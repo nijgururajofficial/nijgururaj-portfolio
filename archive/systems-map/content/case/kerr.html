@@ -1,0 +1,34 @@
+<article class="case" data-case-id="kerr">
+  <header class="case-head">
+    <p class="case-k">04 · Explorations</p>
+    <{{H1}} class="case-title" id="case-title-kerr">Kerr Black Hole Renderer</{{H1}}>
+    <p class="case-meta">Exploration · Python, Taichi, Apple Metal</p>
+    <p class="case-lede">Rendering light around a black hole.</p>
+  </header>
+
+  <div class="case-split">
+    <figure class="plate kerr-fig">
+      <canvas class="kerr-canvas" width="480" height="480" role="img" aria-label="Black hole shadow outline at spin 0.90."></canvas>
+      <div class="kerr-ctl">
+        <label for="kerr-spin">Spin <i>a/M</i></label>
+        <input type="range" id="kerr-spin" min="0" max="0.99" step="0.01" value="0.9">
+        <output for="kerr-spin" class="kerr-out">0.90</output>
+      </div>
+      <figcaption>The dark shape is the shadow a distant observer in the hole’s equatorial plane would see, computed from Bardeen’s photon-orbit equations. The dashed circle is a non-spinning hole, radius √27 M. Drag the spin to watch it flatten.</figcaption>
+    </figure>
+
+    <section class="case-sec">
+      <{{H2}}>What happens to light near the edge?</{{H2}}>
+      <p>Close to a black hole, light stops travelling in straight lines. For a non-spinning hole there is a radius, 1.5 times the event horizon, where light can circle in an unstable orbit. Light that passes outside it escapes and light that passes inside falls in. Seen from far away, that boundary is the edge of the shadow.</p>
+      <p>Spin changes the picture. A rotating, or Kerr, black hole drags spacetime around with it. Light moving with the spin can orbit closer than light moving against it, so the shadow flattens on one side and shifts sideways.</p>
+      <p>The renderer is my experiment in drawing that scene in real time. It is written in Python with Taichi and runs on the GPU through Apple Metal.</p>
+    </section>
+  </div>
+
+  <dl class="facts-row">
+    <div><dt>Status</dt><dd>Experimental</dd></div>
+    <div><dt>Stack</dt><dd>Python, Taichi, Apple Metal</dd></div>
+  </dl>
+
+  <p class="case-note">The interactive outline here is a separate sketch, not the renderer’s output. <a class="case-link" href="https://github.com/nijgururajofficial" target="_blank" rel="noopener">More on GitHub ↗</a></p>
+</article>
