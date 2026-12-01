@@ -5,7 +5,9 @@
 */
 
 /* ---------- chapters and title cards (plain layout) ---------- */
-main { position: relative; z-index: 3; }
+/* the card glows reach past the screen edge; clip them so the page can never scroll sideways
+   (clip, unlike hidden, doesn't make a scroll container, so the sticky cards keep working) */
+main { position: relative; z-index: 3; overflow-x: clip; }
 .chapter { position: relative; padding: 18vh var(--gutter-r) 6vh var(--gutter-l); }
 .chapter + .chapter { border-top: 1px solid var(--rule); padding-top: 10vh; }
 .title-card { position: relative; max-width: 620px; margin-inline: auto; display: grid; gap: 14px; justify-items: start; }
@@ -86,7 +88,7 @@ main { position: relative; z-index: 3; }
 .gl .title-card.center { margin-inline: auto; top: max(110px, 17vh); max-width: 900px; }
 /* every other chapter sets its card on the right, and the camera swings the machine to the left */
 .gl .title-card.right { margin-left: auto; margin-right: clamp(0px, 5vw, 96px); }
-.gl .title-card.right::before { inset: -22% -34% -26% -46%; }
+.gl .title-card.right::before { inset: -22% -12% -26% -46%; }
 .gl .title-card.center::before { inset: -36% -14% -50%; background: radial-gradient(closest-side, rgb(10 8 6 / 0.7), rgb(10 8 6 / 0.35) 60%, transparent); }
 
 /* portrait: the camera keeps the upper part of the screen, the card becomes a sheet along the bottom */
