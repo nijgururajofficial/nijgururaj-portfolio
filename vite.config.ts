@@ -9,6 +9,8 @@ const root = import.meta.dirname;
 export const CASES = ['mindhub', 's3cura', 'rag', 'signals', 'tess', 'kerr'] as const;
 
 export default defineConfig({
+  // the letter form reuses the EmailJS settings the previous site kept in Vercel
+  envPrefix: ['VITE_', 'REACT_APP_EMAILJS_'],
   plugins: [
     htmlPartials(root, SITE_URL),
     resumeCheck(root),

@@ -1,0 +1,84 @@
+/*
+  The letter: a parchment scroll between two turned rods. It unrolls when opened, takes a letter
+  in ink, and is sealed with wax when sent.
+*/
+.letter {
+  width: min(680px, calc(100vw - 44px)); max-width: none; max-height: calc(100dvh - 24px);
+  margin: auto; padding: 0; border: 0; background: transparent; overflow: visible; color: #2a1a0c;
+}
+.letter::backdrop { background: rgb(6 4 3 / 0.8); -webkit-backdrop-filter: blur(3px); backdrop-filter: blur(3px); }
+.letter:focus { outline: none; }
+.scroll { position: relative; display: grid; filter: drop-shadow(0 30px 50px rgb(0 0 0 / 0.6)); }
+
+/* turned walnut rods with brass finials */
+.rod {
+  position: relative; z-index: 2; height: 24px; margin-inline: -18px; border-radius: 12px;
+  background: linear-gradient(#7a5131, #4a2e18 45%, #2c1a0d 60%, #5b3a20);
+  box-shadow: inset 0 2px 1px rgb(255 220 170 / 0.25), 0 6px 10px rgb(0 0 0 / 0.45);
+}
+.rod::before, .rod::after {
+  content: ""; position: absolute; top: -5px; width: 22px; height: 34px; border-radius: 9px;
+  background: linear-gradient(#f0d6a2, #b88a4a 45%, #6e4c22 70%, #c8a065);
+}
+.rod::before { left: -14px; }
+.rod::after { right: -14px; }
+
+.paper {
+  position: relative; z-index: 1; overflow: auto; max-height: calc(100dvh - 72px);
+  padding: clamp(24px, 5vw, 44px) clamp(20px, 6vw, 56px) clamp(20px, 4vw, 34px);
+  background:
+    radial-gradient(120% 60% at 50% 0%, rgb(255 246 222 / 0.55), transparent 60%),
+    radial-gradient(80% 70% at 10% 100%, rgb(150 104 52 / 0.25), transparent 60%),
+    radial-gradient(70% 60% at 95% 60%, rgb(150 104 52 / 0.18), transparent 60%),
+    linear-gradient(90deg, rgb(120 80 40 / 0.28), transparent 7%, transparent 93%, rgb(120 80 40 / 0.28)),
+    #e9d7b0;
+  box-shadow: inset 0 10px 14px -10px rgb(60 36 14 / 0.6), inset 0 -10px 14px -10px rgb(60 36 14 / 0.6);
+}
+.lt-salute { margin: 0 0 10px; font: italic 600 clamp(28px, 4vw, 38px)/1.1 var(--serif); color: #2a1a0c; }
+.lt-form { display: grid; gap: 14px; }
+.lt-form textarea {
+  display: block; width: 100%; min-height: 230px; resize: vertical; padding: 2px 0; border: 0; outline: none;
+  font: italic 600 22px/34px var(--serif); color: #24150a; background-color: transparent;
+  background-image: repeating-linear-gradient(transparent 0 33px, rgb(96 62 30 / 0.3) 33px 34px);
+  background-attachment: local;
+}
+.lt-form textarea::placeholder, .lt-form input::placeholder { color: rgb(70 44 20 / 0.6); }
+.lt-sign { display: grid; gap: 12px 28px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin-top: 4px; }
+.lt-field { display: grid; gap: 4px; }
+.lt-field label { font: italic 600 19px/1.2 var(--serif); color: #4a2f16; }
+.lt-field input {
+  width: 100%; padding: 4px 0 6px; border: 0; border-bottom: 1px solid rgb(96 62 30 / 0.55); border-radius: 0; outline: none;
+  background: transparent; font: italic 600 21px/1.2 var(--serif); color: #24150a;
+}
+.lt-form textarea:focus-visible, .lt-field input:focus-visible { box-shadow: 0 2px 0 -1px #8d1f1c; border-bottom-color: #8d1f1c; }
+.lt-form [aria-invalid="true"] { border-bottom-color: #8d1f1c; background-color: rgb(141 31 28 / 0.06); }
+.lt-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.lt-status { margin: 0; min-height: 1.3em; font: italic 600 18px/1.35 var(--serif); color: #7a1a17; }
+.lt-status a { color: inherit; }
+.lt-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px 20px; }
+.wax {
+  display: inline-flex; align-items: center; gap: 12px; padding: 6px 18px 6px 6px; cursor: pointer;
+  border: 1px solid rgb(96 62 30 / 0.5); background: rgb(255 248 230 / 0.35); color: #2a1a0c;
+  font: 700 17px/1 var(--title); letter-spacing: 0.12em; transition: background 0.3s, border-color 0.3s;
+}
+.wax:hover { background: rgb(255 248 230 / 0.7); border-color: #8d1f1c; }
+.wax:disabled { cursor: progress; opacity: 0.7; }
+.wax .seal { width: 48px; height: 48px; }
+.wax.stamping .seal { animation: stamp 0.7s var(--ease); }
+@keyframes stamp { 0% { transform: scale(1); } 35% { transform: scale(1.5) rotate(-14deg); } 60% { transform: scale(0.9); } 100% { transform: scale(1); } }
+.lt-close {
+  padding: 8px 2px; border: 0; border-bottom: 1px solid rgb(96 62 30 / 0.45); background: none; cursor: pointer;
+  font: italic 600 18px/1.2 var(--serif); color: #4a2f16;
+}
+.lt-close:hover { color: #24150a; border-color: #24150a; }
+.lt-sent { display: grid; gap: 14px; justify-items: start; padding-block: 18px 6px; font: italic 600 21px/1.5 var(--serif); }
+.lt-sent p { margin: 0; }
+.letter :focus-visible { outline: 2px solid #8d1f1c; outline-offset: 3px; }
+.letter textarea:focus-visible, .letter input:focus-visible { outline: 1px solid rgb(141 31 28 / 0.5); outline-offset: 6px; }
+
+@media (max-width: 520px) {
+  .rod { margin-inline: -8px; height: 20px; }
+  .rod::before, .rod::after { width: 16px; height: 28px; top: -4px; }
+  .rod::before { left: -8px; } .rod::after { right: -8px; }
+  .lt-form textarea { min-height: 190px; font-size: 20px; }
+}

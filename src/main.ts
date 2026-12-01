@@ -3,13 +3,17 @@ import './styles/tokens.css';
 import './styles/base.css';
 import './styles/chrome.css';
 import './styles/atlas.css';
+import './styles/letter.css';
 import { initContact } from './ui/contact';
-import type { AtlasHandle } from './atlas/Atlas';
+import { initLetter } from './ui/letter';
+import { initSound } from './ui/sound';
+import type { AtlasHandle, AtlasPick } from './atlas/Atlas';
 
 const root = document.documentElement;
 const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sections = [...document.querySelectorAll<HTMLElement>('section[data-scene]')];
 const cards = sections.map((s) => s.querySelector<HTMLElement>('.title-card')!);
+const questions = sections.map((s) => s.querySelector<HTMLElement>('.chapter-q'));
 const railLinks = [...document.querySelectorAll<HTMLAnchorElement>('.chapters a')];
 const rail = document.querySelector<HTMLElement>('.chapters');
 const railBar = document.querySelector<HTMLElement>('.chapters-bar');
@@ -17,13 +21,16 @@ const credits = document.querySelector<HTMLElement>('#credits')!;
 const hud = document.querySelector<HTMLElement>('.hud');
 
 initContact();
+let letterOpen = false;
+const sound = initSound(sections, credits);
+initLetter((open) => { letterOpen = open; sound.duck(open); });
 
 if (root.classList.contains('gl')) startAtlas();
 
 function startAtlas() {
   /* ---------- layout ---------- */
   let tops: number[] = [], spans: number[] = [], vh = innerHeight, creditsTop = 0;
-  const boxes: { right: number; height: number }[] = [];
+  const boxes: { left: number; right: number; height: number }[] = [];
   const measure = () => {
     vh = innerHeight;
     sections.forEach((s, i) => {
@@ -31,7 +38,8 @@ function startAtlas() {
       tops[i] = r.top + scrollY;
       spans[i] = Math.max(1, r.height - vh * 0.4);
       cards[i].style.setProperty('--card-h', `${cards[i].offsetHeight}px`);
-      boxes[i] = { right: cards[i].getBoundingClientRect().right, height: cards[i].offsetHeight };
+      const cr = cards[i].getBoundingClientRect();
+      boxes[i] = { left: cr.left, right: cr.right, height: cards[i].offsetHeight };
     });
     creditsTop = credits.getBoundingClientRect().top + scrollY;
   };
@@ -54,6 +62,7 @@ function startAtlas() {
     return t * t * (3 - 2 * t);
   };
   const shown: number[] = cards.map(() => -1);
+  const asked: number[] = cards.map(() => -1);
   let current = -1;
   const updateUi = () => {
     const y = damped;
@@ -65,6 +74,13 @@ function startAtlas() {
       else if (last) show = smooth(0.2, 0.36, t);
       else show = smooth(0.2, 0.34, t) * (1 - smooth(0.8, 0.94, t));
       if (y < tops[i] - 1 || (y > tops[i] + spans[i] + vh && !last)) show = 0;
+      // the question plays while the camera is still flying; the answer lands with it
+      const qEl = questions[i];
+      if (qEl) {
+        const ask = y < tops[i] - 1 ? 0 : smooth(0, 0.05, t) * (1 - smooth(0.15, 0.21, t));
+        const a = Math.round(ask * 100) / 100;
+        if (a !== asked[i]) { asked[i] = a; qEl.style.setProperty('--q', String(a)); }
+      }
       const q = Math.round(show * 100) / 100;
       if (q !== shown[i]) {
         shown[i] = q;
@@ -100,17 +116,56 @@ function startAtlas() {
   const frameCenter = (i: number): [number, number] => {
     const w = innerWidth, h = innerHeight, b = boxes[i];
     if (!b || cards[i].classList.contains('center')) return [w / 2, w / h >= 1 ? h / 2 : h * 0.6];
-    if (w / h >= 1) return [(b.right + w) / 2, h / 2];
+    if (w / h >= 1) return cards[i].classList.contains('right') ? [b.left / 2, h / 2] : [(b.right + w) / 2, h / 2];
     const sheetTop = h - 86 - b.height;
     return [w / 2, Math.max(70, (64 + sheetTop) / 2 + 10)];
+  };
+
+  /* ---------- machines as doors: hover to outline, click to open the case study ---------- */
+  const hint = document.querySelector<HTMLElement>('.atlas-hint');
+  let mouse: { x: number; y: number } | null = null;
+  let pointerKind = 'mouse', hovered: AtlasPick | null = null, armed: string | null = null, tick = 0;
+  const passThrough = (el: Element | null) =>
+    !!el?.closest('a, button, input, textarea, dialog, .hud, .chapters, .credits, .foot, .title-card[data-visible]');
+  const setHover = (p: AtlasPick | null, x = 0, y = 0, touch = false) => {
+    if (p?.href !== hovered?.href) atlas?.highlight(p?.href ?? null);
+    hovered = p;
+    root.classList.toggle('over-machine', !!p && !touch);
+    if (!hint) return;
+    hint.classList.toggle('on', !!p);
+    if (p) {
+      hint.textContent = touch ? `Tap again to open the ${p.label}` : `Open the ${p.label} →`;
+      hint.style.setProperty('--hx', `${Math.min(x, innerWidth - hint.offsetWidth - 24)}px`);
+      hint.style.setProperty('--hy', `${Math.min(y, innerHeight - 60)}px`);
+    }
+  };
+  addEventListener('pointermove', (e) => {
+    pointerKind = e.pointerType;
+    mouse = e.pointerType === 'mouse' ? { x: e.clientX, y: e.clientY } : null;
+  }, { passive: true });
+  document.documentElement.addEventListener('pointerleave', () => { mouse = null; setHover(null); });
+  addEventListener('pointerdown', (e) => (pointerKind = e.pointerType), { passive: true });
+  addEventListener('click', (e) => {
+    if (!atlas || letterOpen || passThrough(e.target as Element)) return;
+    const p = atlas.pick(e.clientX, e.clientY);
+    if (!p) { if (armed) { armed = null; setHover(null); } return; }
+    // on touch the first tap shows what it is, the second opens it
+    if (pointerKind !== 'mouse' && armed !== p.href) { armed = p.href; setHover(p, e.clientX, e.clientY, true); return; }
+    location.href = p.href;
+  });
+  const hover = () => {
+    if (!atlas || !mouse || letterOpen) { if (hovered && !armed) setHover(null); return; }
+    const p = passThrough(document.elementFromPoint(mouse.x, mouse.y)) ? null : atlas.pick(mouse.x, mouse.y);
+    setHover(p, mouse.x, mouse.y);
   };
 
   const loop = (now: number) => {
     requestAnimationFrame(loop);
     step(now);
     updateUi();
-    // once the credits cover the screen the map has nothing to show
-    atlas?.setPaused(scrollY > creditsTop + 2);
+    if (tick++ % 3 === 0) hover();
+    // once the credits cover the screen, or a letter is open, the map has nothing to show
+    atlas?.setPaused(scrollY > creditsTop + 2 || letterOpen);
   };
   requestAnimationFrame(loop);
 

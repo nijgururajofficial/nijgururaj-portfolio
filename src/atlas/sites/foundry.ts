@@ -123,6 +123,10 @@ export function buildFoundry({ mats, mapTex }: SiteCtx): Site {
   let built = 0;
   return {
     group,
+    links: [
+      { href: '/work/rag.html', label: 'Enterprise RAG case study', parts: [archive] },
+      { href: '/work/signals.html', label: 'signal pipeline case study', parts: [mill] },
+    ],
     tags: [
       { label: 'Enterprise RAG · SQL & documents', at: new Vector3(-3.7, 5.9, -0.8) },
       { label: 'Signal mill · Airflow', at: new Vector3(2.2, 4.4, -2.2) },

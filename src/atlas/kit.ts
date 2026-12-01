@@ -2,7 +2,8 @@ import {
   Shape, Path, ExtrudeGeometry, ShapeGeometry, Mesh, Group, InstancedMesh, InstancedBufferAttribute, Object3D,
   Matrix4, Quaternion, Vector3, LatheGeometry, Vector2, CatmullRomCurve3, TubeGeometry, SphereGeometry,
   CylinderGeometry, ConeGeometry, ShaderMaterial, AdditiveBlending, Color, BufferGeometry, Float32BufferAttribute,
-  Points, CanvasTexture, PointsMaterial, MeshStandardMaterial, DoubleSide, type Material, type Texture,
+  Points, CanvasTexture, PointsMaterial, MeshStandardMaterial, DoubleSide, LineSegments, LineBasicMaterial,
+  type Material, type Texture, type Curve,
 } from 'three';
 import { MAP_W, MAP_D } from './world';
 
@@ -253,8 +254,9 @@ export function beam(length: number, radius: number, color: number, strength = 0
       void main() {
         vZ = position.z;
         vec4 mv = modelViewMatrix * vec4(position, 1.0);
-        vN = normalize(normalMatrix * normal);
-        vV = normalize(-mv.xyz);
+        vec3 n = normalMatrix * normal;
+        vN = n / max(length(n), 1e-5);
+        vV = -mv.xyz / max(length(mv.xyz), 1e-5);
         gl_Position = projectionMatrix * mv;
       }`,
     fragmentShader: /* glsl */ `
@@ -262,8 +264,10 @@ export function beam(length: number, radius: number, color: number, strength = 0
       varying float vZ; varying vec3 vN; varying vec3 vV;
       void main() {
         float along = 1.0 - clamp(vZ / uLen, 0.0, 1.0);
-        float rim = pow(abs(dot(vN, vV)), 1.5);
-        gl_FragColor = vec4(uColor * along * along * rim * uStrength, 1.0);
+        float rim = pow(clamp(abs(dot(vN, vV)), 0.0, 1.0), 1.5);
+        vec3 c = uColor * along * along * rim * uStrength;
+        // an additive glow must never write NaN or negative light into the frame
+        gl_FragColor = vec4(any(isnan(c)) ? vec3(0.0) : max(c, 0.0), 1.0);
       }`,
   });
   return new Mesh(geo, mat);
@@ -325,4 +329,55 @@ export class Embers {
     (this.points.material as PointsMaterial).opacity = intensity;
     this.points.visible = intensity > 0.01;
   }
+}
+
+/* ---------- people: game pieces standing on the map ---------- */
+
+let pawnGeo: BufferGeometry | null = null;
+/** A turned game piece about 0.92 units tall, standing on y = 0. */
+export function pawnGeometry(): BufferGeometry {
+  if (pawnGeo) return pawnGeo;
+  const prof: [number, number][] = [
+    [0, 0], [0.3, 0], [0.31, 0.05], [0.26, 0.1], [0.2, 0.14], [0.13, 0.44], [0.19, 0.5], [0.19, 0.55],
+    [0.1, 0.58], [0.15, 0.64], [0.19, 0.72], [0.18, 0.8], [0.13, 0.87], [0.06, 0.91], [0, 0.92],
+  ];
+  pawnGeo = new LatheGeometry(prof.map(([r, y]) => new Vector2(r, y)), 22);
+  return pawnGeo;
+}
+
+/** Corner brackets around a box standing on y = 0: the frame a tracker draws around a person. */
+export function trackerFrame(w: number, h: number, d: number, color: number): LineSegments {
+  const L = Math.min(w, h, d) * 0.3;
+  const pts: number[] = [];
+  for (const x of [-w / 2, w / 2]) for (const y of [0, h]) for (const z of [-d / 2, d / 2]) {
+    const sx = -Math.sign(x), sy = y === 0 ? 1 : -1, sz = -Math.sign(z);
+    pts.push(x, y, z, x + sx * L, y, z, x, y, z, x, y + sy * L, z, x, y, z, x, y, z + sz * L);
+  }
+  const g = new BufferGeometry();
+  g.setAttribute('position', new Float32BufferAttribute(pts, 3));
+  const m = new LineBasicMaterial({ color: new Color(color).multiplyScalar(2.2), transparent: true, depthWrite: false, blending: AdditiveBlending });
+  const seg = new LineSegments(g, m);
+  seg.frustumCulled = false;
+  return seg;
+}
+
+/** A glowing thread that draws itself along a curve, head first (uHead 0 → 1), then fades (uFade). */
+export function threadMesh(curve: Curve<Vector3>, radius: number, color: number): Mesh<TubeGeometry, ShaderMaterial> {
+  const mat = new ShaderMaterial({
+    transparent: true, depthWrite: false, blending: AdditiveBlending,
+    uniforms: { uHead: { value: 0 }, uFade: { value: 1 }, uColor: { value: new Color(color) } },
+    vertexShader: /* glsl */ `varying vec2 vUv; void main() { vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }`,
+    fragmentShader: /* glsl */ `
+      uniform float uHead, uFade; uniform vec3 uColor; varying vec2 vUv;
+      void main() {
+        float x = vUv.x;
+        if (x > uHead) discard;
+        float trail = 0.3 + 0.7 * exp(-(uHead - x) * 8.0);
+        float tip = 2.2 * exp(-pow((uHead - x) * 38.0, 2.0)) * step(uHead, 1.0);
+        gl_FragColor = vec4(uColor * (trail + tip) * uFade, 1.0);
+      }`,
+  });
+  const mesh = new Mesh(new TubeGeometry(curve, 64, radius, 6, false), mat);
+  mesh.frustumCulled = false;
+  return mesh;
 }

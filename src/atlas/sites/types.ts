@@ -1,4 +1,4 @@
-import type { Group, Texture, Vector3 } from 'three';
+import type { Group, Object3D, Texture, Vector3 } from 'three';
 import type { Mats } from '../materials';
 
 export interface SiteCtx { mats: Mats; mapTex: Texture }
@@ -6,6 +6,8 @@ export interface SiteCtx { mats: Mats; mapTex: Texture }
 export interface Site {
   /** Positioned at the site's spot on the map; children use local coordinates (y = 0 is the plateau). */
   group: Group;
+  /** Parts of the machine that open a case study when clicked. */
+  links: { href: string; label: string; parts: Object3D[] }[];
   /** Map annotations, local to `group`. */
   tags: { label: string; at: Vector3; small?: boolean }[];
   /** 0 = flat map, 1 = fully assembled. A pure function of scroll. */

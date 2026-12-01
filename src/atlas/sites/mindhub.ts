@@ -1,5 +1,8 @@
-import { Group, Mesh, TorusGeometry, Vector3, BoxGeometry, CylinderGeometry } from 'three';
-import { HexField, GearTrain, Timeline, Embers, lathe, cyl, pipe, rivets, gearGeometry, clamp01 } from '../kit';
+import {
+  Group, Mesh, TorusGeometry, Vector3, BoxGeometry, CylinderGeometry, InstancedMesh, MeshStandardMaterial, MeshBasicMaterial,
+  SphereGeometry, RingGeometry, Object3D, Color, CubicBezierCurve3, AdditiveBlending, DoubleSide,
+} from 'three';
+import { HexField, GearTrain, Timeline, Embers, lathe, cyl, pipe, rivets, gearGeometry, clamp01, ease, pawnGeometry, threadMesh } from '../kit';
 import { SITES } from '../world';
 import type { Site, SiteCtx } from './types';
 
@@ -7,6 +10,8 @@ import type { Site, SiteCtx } from './types';
  * MindHub, the inference citadel. A FastAPI keep unscrews out of the map; a rotating gateway
  * ring reaches out to four provider towers, and their answers stream back as embers. A vault
  * of rotating cages holds the search index, and a portcullis gate guards entry and billing.
+ * Around it, people stand on the promenade as game pieces; the keep keeps introducing them, a
+ * glowing thread arcs from one to another, and both light up when they connect.
  */
 export function buildMindHub({ mats, mapTex }: SiteCtx): Site {
   const s = SITES.mindhub;
@@ -73,6 +78,7 @@ export function buildMindHub({ mats, mapTex }: SiteCtx): Site {
     const a = Math.PI / 4 + (k * Math.PI) / 2;
     const px = Math.cos(a) * 6.4, pz = Math.sin(a) * 6.4;
     const t = new Group();
+    t.userData.tower = true;
     t.position.set(px, 0, pz);
     t.add(lathe([[0, 0], [0.75, 0], [0.75, 0.2], [0.55, 0.3], [0.48, 2.8], [0.62, 2.95], [0.62, 3.1], [0, 3.1]], mats.iron, 32));
     const head = new Mesh(gearGeometry({ teeth: 12, module: 0.16, thickness: 0.18 }), mats.brass);
@@ -132,15 +138,91 @@ export function buildMindHub({ mats, mapTex }: SiteCtx): Site {
 
   tl.add(0, 0.42, (k) => field.apply(k), (x) => x);
 
+  /* ---------- people on the promenade, finding each other ---------- */
+  const N = 26;
+  const RING = s.pit + 0.7; // the middle of the brass collar around the hatch
+  const STAND = 0.17; // the collar's top
+  const people = Array.from({ length: N }, (_, i) => {
+    const a = (i / N) * Math.PI * 2 + Math.sin(i * 12.9898) * 0.08;
+    const r = RING + Math.sin(i * 78.233) * 0.3;
+    return { x: Math.cos(a) * r, z: Math.sin(a) * r, a, phase: i * 1.7, scale: 0 };
+  });
+  const pawns = new InstancedMesh(pawnGeometry(), new MeshStandardMaterial({ color: 0xffffff, roughness: 0.42, metalness: 0.04 }), N);
+  const ivory = new Color(0xece2cc), ebony = new Color(0x3a2a1e);
+  people.forEach((_, i) => pawns.setColorAt(i, i % 3 === 1 ? ebony : ivory));
+  pawns.castShadow = pawns.receiveShadow = true;
+  const halos = new InstancedMesh(new SphereGeometry(0.1, 12, 8), new MeshBasicMaterial({ color: 0xffffff }), N);
+  halos.frustumCulled = false;
+  group.add(pawns, halos);
+  const d = new Object3D();
+  const glow = new Float32Array(N);
+  const warm = new Color(0xffb46a), lit = new Color();
+  const place = (time: number) => {
+    people.forEach((p, i) => {
+      const sc = Math.max(0.0001, p.scale);
+      d.position.set(p.x, STAND + Math.abs(Math.sin(time * 1.3 + p.phase)) * 0.015, p.z);
+      d.scale.setScalar(sc);
+      d.rotation.set(0, 0, 0);
+      d.updateMatrix();
+      pawns.setMatrixAt(i, d.matrix);
+      d.position.y = STAND + 0.92 * sc + 0.16;
+      d.scale.setScalar(glow[i] > 0.02 ? sc * (0.6 + glow[i] * 0.6) : 0.0001);
+      d.updateMatrix();
+      halos.setMatrixAt(i, d.matrix);
+      halos.setColorAt(i, lit.copy(warm).multiplyScalar(0.3 + glow[i] * 2.6));
+    });
+    pawns.instanceMatrix.needsUpdate = true;
+    halos.instanceMatrix.needsUpdate = true;
+    if (halos.instanceColor) halos.instanceColor.needsUpdate = true;
+  };
+  tl.add(0.66, 0.92, (k) => {
+    people.forEach((p, i) => (p.scale = ease.back(clamp01((k - (i / N) * 0.55) / 0.45))));
+    place(0);
+  }, (x) => x);
+
+  // a ping where a connection starts and where it lands
+  const pings = Array.from({ length: 8 }, () => {
+    const m = new Mesh(new RingGeometry(0.82, 1, 48).rotateX(-Math.PI / 2), new MeshBasicMaterial({ color: 0xffb46a, transparent: true, depthWrite: false, blending: AdditiveBlending, side: DoubleSide }));
+    m.visible = false;
+    group.add(m);
+    return { m, born: -9 };
+  });
+  let pingIdx = 0;
+  const ping = (i: number, time: number) => {
+    const p = pings[pingIdx++ % pings.length];
+    p.m.position.set(people[i].x, STAND + 0.03, people[i].z);
+    p.born = time;
+  };
+
+  // threads: from one person, up past the keep, down to another
+  type Thread = { a: number; b: number; mesh: ReturnType<typeof threadMesh>; born: number; life: number; landed: boolean };
+  const threads: Thread[] = [];
+  const head = (i: number) => new Vector3(people[i].x, STAND + 1.1, people[i].z);
+  const spawn = (time: number) => {
+    const a = Math.floor(Math.random() * N);
+    const gap = Math.round(N * (0.14 + Math.random() * 0.28)) * (Math.random() < 0.5 ? 1 : -1);
+    const b = (((a + gap) % N) + N) % N;
+    const A = head(a), B = head(b);
+    const lift = 6.4 + Math.random() * 1.8;
+    const curve = new CubicBezierCurve3(A, new Vector3(A.x * 0.42, lift, A.z * 0.42), new Vector3(B.x * 0.42, lift, B.z * 0.42), B);
+    const mesh = threadMesh(curve, 0.035, 0xffb46a);
+    group.add(mesh);
+    threads.push({ a, b, mesh, born: time, life: 5 + Math.random() * 3, landed: false });
+    ping(a, time);
+  };
+  let nextAt = 0, lastTime = 0;
+
   let built = 0;
   return {
     group,
+    links: [{ href: '/work/mindhub.html', label: 'MindHub case study', parts: [keep, vault, gate, train.group, ...group.children.filter((c) => c.userData.tower)] }],
     tags: [
       { label: 'FastAPI keep', at: new Vector3(0, 7.4, 0) },
       { label: 'AI gateway', at: new Vector3(-2.7, 5.2, 0) },
       { label: 'OpenSearch vault', at: new Vector3(0, 3.4, -7.0) },
       { label: 'Auth & billing gate', at: new Vector3(0, 3.7, 7.2) },
       ...provTags,
+      { label: 'People finding each other', at: new Vector3(Math.cos(2.4) * RING, 1.9, Math.sin(2.4) * RING), small: true },
     ],
     assemble(t) {
       built = clamp01((t - 0.85) / 0.15);
@@ -154,6 +236,43 @@ export function buildMindHub({ mats, mapTex }: SiteCtx): Site {
       cages[0].rotation.set(Math.PI / 2 + Math.sin(time * 0.4) * 0.5 * k, time * 0.6 * k, 0);
       cages[1].rotation.set(time * 0.5 * k, 0, Math.PI / 2);
       embers.update(time, k);
+
+      // introductions: a new thread every second or so, once the keep is standing
+      const dt = Math.min(0.1, Math.max(0, time - lastTime));
+      lastTime = time;
+      if (k > 0.5 && time >= nextAt && threads.length < 9) {
+        spawn(time);
+        nextAt = time + 0.6 + Math.random() * 0.9;
+      }
+      const busy = new Uint8Array(N);
+      for (let i = threads.length - 1; i >= 0; i--) {
+        const th = threads[i];
+        const age = time - th.born;
+        const drawn = clamp01(age / 1.4);
+        const fade = age < th.life ? 1 : 1 - (age - th.life) / 1.4;
+        th.mesh.material.uniforms.uHead.value = drawn >= 1 ? 1.01 : ease.out(drawn);
+        th.mesh.material.uniforms.uFade.value = Math.max(0, fade) * k * (drawn >= 1 ? 0.55 : 1);
+        if (drawn >= 1 && !th.landed) { th.landed = true; ping(th.b, time); }
+        if (fade <= 0 || k < 0.01) {
+          group.remove(th.mesh);
+          th.mesh.geometry.dispose();
+          th.mesh.material.dispose();
+          threads.splice(i, 1);
+          continue;
+        }
+        busy[th.a] = 1;
+        if (th.landed) busy[th.b] = 1;
+      }
+      for (let i = 0; i < N; i++) glow[i] += ((busy[i] ? 1 : 0) - glow[i]) * (1 - Math.exp(-dt * 4));
+      pings.forEach((p) => {
+        const u = (time - p.born) / 1.1;
+        p.m.visible = u >= 0 && u < 1 && k > 0.01;
+        if (p.m.visible) {
+          p.m.scale.setScalar(0.25 + u * 1.5);
+          (p.m.material as MeshBasicMaterial).opacity = (1 - u) * 0.85;
+        }
+      });
+      if (built > 0) place(time);
     },
   };
 }

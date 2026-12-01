@@ -2,11 +2,11 @@ import {
   WebGLRenderer, Scene, PerspectiveCamera, Color, Fog, DirectionalLight, HemisphereLight, PMREMGenerator,
   SRGBColorSpace, NoToneMapping, VSMShadowMap, PlaneGeometry, BoxGeometry, Mesh, MeshStandardMaterial,
   MeshBasicMaterial, CanvasTexture, RepeatWrapping, Vector3, Vector4, HalfFloatType, DoubleSide, Group,
-  InstancedMesh, Object3D, Raycaster, type Intersection,
+  InstancedMesh, Object3D, Raycaster, Vector2, type Intersection,
 } from 'three';
 import {
   EffectComposer, RenderPass, EffectPass, BloomEffect, DepthOfFieldEffect, VignetteEffect, NoiseEffect,
-  ToneMappingEffect, ToneMappingMode, SMAAEffect, BlendFunction,
+  ToneMappingEffect, ToneMappingMode, SMAAEffect, BlendFunction, OutlineEffect, KernelSize,
 } from 'postprocessing';
 import { MAP_W, MAP_D, SITES, elevation } from './world';
 import { drawMap, paperNormal, woodTexture } from './cartography';
@@ -33,8 +33,14 @@ export interface AtlasOptions {
   reducedMotion: boolean;
 }
 
+export interface AtlasPick { href: string; label: string }
+
 export interface AtlasHandle {
   setPaused(p: boolean): void;
+  /** The case study under a screen point (px), if a standing machine is there. */
+  pick(x: number, y: number): AtlasPick | null;
+  /** Outlines the machine that opens `href`, or clears the outline. */
+  highlight(href: string | null): void;
   relayout(): void;
   /** Builds the scene for chapter i at progress t and renders one frame (for stills). */
   still(i: number, t: number): void;
@@ -181,6 +187,25 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
     scene.add(collar, ticks);
   }
 
+  /* ---------- machines as doors: what each clickable part opens ---------- */
+  type Door = AtlasPick & { site: string; meshes: Mesh[] };
+  const doors: Door[] = [];
+  const doorOf = new Map<Object3D, Door>();
+  for (const [id, s] of Object.entries(sites)) {
+    for (const l of s.links) {
+      const meshes: Mesh[] = [];
+      l.parts.forEach((p) => p.traverse((o) => {
+        const m = o as Mesh;
+        const mat = m.material as { transparent?: boolean; isShaderMaterial?: boolean } | undefined;
+        if (m.isMesh && mat && !mat.transparent && !mat.isShaderMaterial) meshes.push(m);
+      }));
+      const door = { href: l.href, label: l.label, site: id, meshes };
+      doors.push(door);
+      meshes.forEach((m) => doorOf.set(m, door));
+    }
+  }
+  const assembled: Record<string, number> = {};
+
   /* ---------- labels ---------- */
   const tagEls: { el: HTMLElement; site: string; world: Vector3; small: boolean; on: boolean; hidden: boolean }[] = [];
   for (const [id, s] of Object.entries(sites)) {
@@ -204,7 +229,12 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
   const grain = new NoiseEffect({ premultiply: true, blendFunction: BlendFunction.SCREEN });
   grain.blendMode.opacity.value = 0.12;
   const tone = new ToneMappingEffect({ mode: ToneMappingMode.ACES_FILMIC });
-  composer.addPass(new EffectPass(camera, bloom, vignette, grain, tone));
+  // a warm outline around the machine under the pointer, so it reads as something to open
+  const outline = new OutlineEffect(scene, camera, {
+    blendFunction: BlendFunction.SCREEN, edgeStrength: 7, pulseSpeed: 0.3, visibleEdgeColor: 0xffd59a, hiddenEdgeColor: 0x8a6230,
+    kernelSize: KernelSize.VERY_SMALL, blur: true, xRay: true, resolutionScale: 1,
+  });
+  composer.addPass(new EffectPass(camera, outline, bloom, vignette, grain, tone));
   composer.addPass(new EffectPass(camera, new SMAAEffect()));
 
   /* ---------- scroll → camera ---------- */
@@ -282,6 +312,7 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
     SCENES.forEach((cfg, i) => {
       if (!cfg.site) return;
       const a = o.reducedMotion ? (y >= sectionTops[i] - vh ? 1 : 0) : clamp01((localT(i, y) - 0.04) / 0.66);
+      assembled[cfg.site] = a;
       sites[cfg.site].assemble(ease.inOut(a));
     });
   };
@@ -374,8 +405,36 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
     else if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); }
   });
 
+  // ?debug exposes the pipeline for inspection in the console
+  if (new URLSearchParams(location.search).has('debug')) {
+    (window as unknown as { __atlasDebug: unknown }).__atlasDebug = { renderer, composer, scene, camera, sites, bloom, outline, dof, key };
+  }
+
+  const pickRay = new Raycaster();
+  const ndc = new Vector2();
+  const pickHits: Intersection[] = [];
+  let lit: string | null = null;
+
   return {
     setPaused(p) { paused = p; },
+    pick(x, y) {
+      if (paused) return null;
+      const live = doors.filter((d) => (assembled[d.site] ?? 0) > 0.75);
+      if (!live.length) return null;
+      ndc.set((x / vw) * 2 - 1, -(y / vh) * 2 + 1);
+      pickRay.setFromCamera(ndc, camera);
+      pickHits.length = 0;
+      pickRay.intersectObjects(live.flatMap((d) => d.meshes), false, pickHits);
+      const door = pickHits.length ? doorOf.get(pickHits[0].object) : undefined;
+      return door ? { href: door.href, label: door.label } : null;
+    },
+    highlight(href) {
+      if (href === lit) return;
+      lit = href;
+      const door = doors.find((d) => d.href === href);
+      if (door) outline.selection.set(door.meshes);
+      else outline.selection.clear();
+    },
     relayout() { measure(); },
     still(i, t) {
       const y = sectionTops[i] + sectionHeights[i] * t;

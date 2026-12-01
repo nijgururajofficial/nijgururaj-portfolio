@@ -6,6 +6,7 @@ body {
   color: var(--ivory);
   font-family: var(--body);
   font-size: 18px;
+  font-weight: 470;
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -23,7 +24,7 @@ h1, h2, h3 { text-wrap: balance; }
 .skip {
   position: fixed; left: var(--gutter-l); top: -80px; z-index: 100;
   background: var(--ivory); color: var(--night); padding: 10px 14px;
-  font: 600 15px/1 var(--title); letter-spacing: 0.12em; text-decoration: none;
+  font: 700 15px/1 var(--title); letter-spacing: 0.12em; text-decoration: none;
 }
 .skip:focus { top: 12px; }
 
@@ -31,10 +32,10 @@ h1, h2, h3 { text-wrap: balance; }
 
 /* engraved small caps labels and quiet links, shared by the atlas and the case pages */
 .caps { font-family: var(--title); font-weight: 600; letter-spacing: 0.16em; }
-.kicker { margin: 0; font: 500 12px/1.4 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--brass); }
+.kicker { margin: 0; font: 500 13px/1.4 var(--mono); letter-spacing: 0.2em; text-transform: uppercase; color: var(--brass); }
 .quiet-link {
   display: inline-flex; align-items: baseline; gap: 0.45em;
-  font: italic 500 19px/1.3 var(--serif); color: var(--brass-2); text-decoration: none;
+  font: italic 600 20px/1.3 var(--serif); color: var(--brass-2); text-decoration: none;
   border-bottom: 1px solid var(--rule-2); padding-bottom: 2px; transition: border-color 0.3s, color 0.3s;
 }
 .quiet-link:hover { color: var(--ivory); border-color: var(--brass-2); }

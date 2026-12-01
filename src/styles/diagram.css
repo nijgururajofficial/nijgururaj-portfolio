@@ -14,13 +14,13 @@
 .dg .glyph { fill: none; stroke: rgb(201 164 106 / 0.3); stroke-width: 1; }
 .dg .glyph-fill { fill: rgb(226 196 140 / 0.55); }
 .dg .label { fill: var(--ivory); font-weight: 600; }
-.dg .sub { fill: var(--ivory-3); font: 400 11.5px var(--mono); }
+.dg .sub { fill: var(--ivory-3); font: 500 11.5px var(--mono); }
 .dg .badge circle { fill: var(--night); stroke: rgb(201 164 106 / 0.7); transition: fill 0.25s, stroke 0.25s; }
-.dg .badge text { fill: var(--brass-2); font: 600 12px var(--title); transition: fill 0.25s; }
+.dg .badge text { fill: var(--brass-2); font: 700 12px var(--title); transition: fill 0.25s; }
 .dg .node.on .badge circle { fill: var(--brass); stroke: var(--brass); }
 .dg .node.on .badge text { fill: var(--night); }
 .dg .group rect { fill: rgb(201 164 106 / 0.03); stroke: rgb(201 164 106 / 0.2); stroke-dasharray: 5 5; }
-.dg .group text { fill: var(--brass); font: 600 11px var(--title); letter-spacing: 0.16em; }
+.dg .group text { fill: var(--brass); font: 700 11px var(--title); letter-spacing: 0.16em; }
 .dg[data-focus] .node:not(.on) { opacity: 0.28; }
 .dg[data-focus] .edge:not(.on) { opacity: 0.18; }
 .dg[data-focus] .group { opacity: 0.5; }

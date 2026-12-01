@@ -1,5 +1,17 @@
 # Clockwork Map Portfolio — Build Blueprint
 
+> **Revision, 2026-12-01 (later): layout and score.**
+> - **Layout:** title cards alternate sides (MindHub, the Foundry and Write to me on the left; S3CURA and the Observatory on the right). The camera frames each machine in the space the card leaves.
+> - **Score:** an original generated score in a dark medieval idiom: three-four cello ostinato, bowed lament, harp, formant choir, and war drums that respond to camera motion. One mood per chapter. Off by default, with a toggle in the HUD and on the prologue. Requested Game of Thrones themes weren't used; they're copyrighted.
+
+> **Revision, 2026-12-01: feedback pass on the atlas.**
+> - **Readability:** brighter secondary inks, heavier type (Cormorant SC 700, italic 600, body 470), larger mono labels, darker scrims behind cards, and backing plates on map labels.
+> - **Story:** each chapter opens with a question, shown while the camera flies; the machine and its card are the answer.
+> - **Machines as doors:** hovering a machine outlines it (postprocessing OutlineEffect) and shows a label; clicking opens its case study. On touch, the first tap shows the label and the second opens it. Each site declares its `links`.
+> - **MindHub:** game-piece people on the promenade; threads arc between them over the keep and both light up when they connect.
+> - **S3CURA:** the lighthouses became camera towers that pan and tilt to follow the nearest walker, and each walker is held in a tracker's corner-bracket frame.
+> - **Write to me:** a letter on a parchment scroll (a native `<dialog>`) that unrolls, validates, and sends through EmailJS using the previous site's `REACT_APP_EMAILJS_*` settings. If those are missing or the send fails, it falls back to `mailto:`.
+
 > **Revision, 2026-11-30 (later): An Atlas of Systems.**
 > The editorial page read as generic, so the home page returns to a scroll-driven map in the spirit of a
 > title sequence, without borrowing any existing one.

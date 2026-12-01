@@ -128,6 +128,10 @@ export function buildObservatory({ mats, mapTex }: SiteCtx): Site {
   let built = 0;
   return {
     group,
+    links: [
+      { href: '/work/kerr.html', label: 'Kerr renderer case study', parts: [obs, hole] },
+      { href: '/work/tess.html', label: 'TESS hunter case study', parts: [orrery] },
+    ],
     tags: [
       { label: 'Kerr black hole renderer', at: new Vector3(-3.6, 8.0, -2.6) },
       { label: 'TESS · transit search', at: new Vector3(3.8, 3.6, 1.6) },

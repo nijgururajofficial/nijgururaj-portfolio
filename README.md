@@ -2,10 +2,20 @@
 
 **An Atlas of Systems.** The home page is a parchment map on a walnut table, viewed through a camera that scrolling flies across it. Each chapter lands on one place on the map. Brass tiles flip open there, and the machine for that system assembles out of the hatch:
 
-- **II · MindHub:** a FastAPI keep, four provider towers streaming into an AI gateway, a search vault and an auth gate.
-- **III · S3CURA:** lighthouse cameras around a relay with a turning queue, a sync dome and a playback mast.
+- **II · MindHub:** a FastAPI keep, four provider towers streaming into an AI gateway, a search vault and an auth gate. People stand around it as game pieces, and glowing threads arc between them as they find each other.
+- **III · S3CURA:** camera towers that turn to follow people walking the isle, each person held in a tracker's frame, around a relay with a turning queue, a sync dome and a playback mast.
 - **IV · The Foundry:** a RAG archive beside a signal mill and a fine-tuning press.
 - **V · The Observatory:** a dome, an orrery whose star dims on transit, and a black hole.
+
+Each chapter opens with a question while the camera is still flying, and the machine is the answer. Cards alternate sides chapter by chapter, and the camera swings each machine into the open side. Hovering over a machine outlines it; clicking it (tapping twice on a phone) opens its case study. The last chapter offers a letter on a parchment scroll that is emailed to me.
+
+**The score** is original music generated live in the browser by [src/ui/score.ts](src/ui/score.ts), so there's no audio file to download and nothing to license. It's written in the language of dark medieval-fantasy scoring, without quoting any existing theme:
+- Cellos play a slow three-four ostinato through a minor-key chord progression.
+- A bowed lament sings four-bar phrases over it, and a harp answers.
+- A distant choir holds each chord.
+- War drums mark some chapters and gather while the camera flies.
+
+Each chapter has its own key, mode, progression and tempo, and changes land on a barline. The score stays off until a visitor presses **Sound** in the top bar or the invitation on the prologue, and it quiets while a letter is being written. To change a chapter's music, edit the `MOODS` table: key, mode, chord progression, tempo, and how much lament, harp, drums, choir and reverb it gets.
 
 Everything on the map is drawn in code at load time: the relief, the cartography, the machines and the lettering. There are no model or image downloads. The animation depends only on scroll position, so it runs backwards when you scroll up. The map ends in an end-credits roll with experience, education, stack and contact.
 
@@ -24,7 +34,13 @@ Then open http://localhost:5173.
 
 1. **Add your résumé** as `public/resume.pdf`. The build warns until it exists.
 2. **Set your domain** in `SITE_URL` in [vite.config.ts](vite.config.ts). Canonical links, Open Graph tags and `sitemap.xml` use it.
-3. **Refresh the share image** after you change the map or the prologue. Start `npm run dev`, then run:
+3. **Connect the letterbox.** The "Unroll a letter" form sends through EmailJS, reusing the three settings the previous site used. In Vercel, under Project Settings → Environment Variables, check that these exist for Production:
+   - `REACT_APP_EMAILJS_SERVICE_ID`
+   - `REACT_APP_EMAILJS_TEMPLATE_ID`
+   - `REACT_APP_EMAILJS_PUBLIC_KEY`
+
+   The template receives `from_name`, `from_email`, `subject` and `message`, the same fields as before. Without these settings the letter opens the visitor's email app instead, so no letter is lost. To try sending locally, put the same three lines in a `.env.local` file; git ignores it.
+4. **Refresh the share image** after you change the map or the prologue. Start `npm run dev`, then run:
 
    ```bash
    npm run og
