@@ -9,13 +9,7 @@
 
 Each chapter opens with a question while the camera is still flying, and the machine is the answer. Cards alternate sides chapter by chapter, and the camera swings each machine into the open side. Hovering over a machine outlines it; clicking it (tapping twice on a phone) opens its case study. The last chapter offers a letter on a parchment scroll that is emailed to me.
 
-**The score** is original music generated live in the browser by [src/ui/score.ts](src/ui/score.ts), so there's no audio file to download and nothing to license. It's written in the language of dark medieval-fantasy scoring, without quoting any existing theme:
-- Cellos play a slow three-four ostinato through a minor-key chord progression.
-- A bowed lament sings four-bar phrases over it, and a harp answers.
-- A distant choir holds each chord.
-- War drums mark some chapters and gather while the camera flies.
-
-Each chapter has its own key, mode, progression and tempo, and changes land on a barline. The score stays off until a visitor presses **Sound** in the top bar or the invitation on the prologue, and it quiets while a letter is being written. To change a chapter's music, edit the `MOODS` table: key, mode, chord progression, tempo, and how much lament, harp, drums, choir and reverb it gets.
+**The score** is the recorded track `public/audio/seven-ticks-before-dawn.mp3`, played by [src/ui/track.ts](src/ui/track.ts). Two audio players take turns and crossfade for three seconds at the loop point, so the ending runs back into the beginning without a gap. The score stays off until a visitor presses **Sound** in the top bar or the invitation on the prologue, and nothing downloads before that. It fades in and out, quiets while a letter is being written, and pauses when the tab is hidden. To change the music, replace that file, keeping the name or updating `TRACK` in [src/ui/sound.ts](src/ui/sound.ts). If the file can't load, the Sound button falls back to the score generated in the browser by [src/ui/score.ts](src/ui/score.ts). Make sure the music service's licence allows using the track on a public website.
 
 Everything on the map is drawn in code at load time: the relief, the cartography, the machines and the lettering. There are no model or image downloads. The animation depends only on scroll position, so it runs backwards when you scroll up. The map ends in an end-credits roll with experience, education, stack and contact.
 
