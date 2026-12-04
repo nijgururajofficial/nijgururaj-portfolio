@@ -75,7 +75,9 @@ export class HexField {
     const capGeo = new ShapeGeometry(hex).rotateX(-Math.PI / 2);
     const uv = capGeo.getAttribute('uv');
     for (let i = 0; i < uv.count; i++) uv.setXY(i, uv.getX(i) / MAP_W, uv.getY(i) / MAP_D);
-    capGeo.translate(0, 0.196, 0);
+    // the brass body's top face is at 0.19: keep the printed cap clear of it, or from the
+    // overview the two fight for the same depth and brass flickers through the map
+    capGeo.translate(0, 0.215, 0);
     const bodyGeo = new ExtrudeGeometry(hex, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.03, bevelSize: 0.03, bevelSegments: 2 })
       .rotateX(-Math.PI / 2);
 
@@ -97,7 +99,11 @@ export class HexField {
     });
     capGeo.setAttribute('aUvOffset', new InstancedBufferAttribute(offsets, 2));
 
-    const capMat = new MeshStandardMaterial({ map: mapTex, roughness: 0.9, metalness: 0 });
+    // ...and nudge it towards the camera in the depth test too, which holds at grazing angles
+    const capMat = new MeshStandardMaterial({
+      map: mapTex, roughness: 0.9, metalness: 0,
+      polygonOffset: true, polygonOffsetFactor: -1, polygonOffsetUnits: -2,
+    });
     capMat.onBeforeCompile = (sh) => {
       sh.vertexShader = sh.vertexShader
         .replace('#include <common>', '#include <common>\nattribute vec2 aUvOffset;')
