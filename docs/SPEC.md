@@ -1,5 +1,11 @@
 # Clockwork Map Portfolio — Build Blueprint
 
+> **Revision, 2026-12-04: smoothness pass.**
+> - **Camera:** each chapter is a single cubic-Bezier swoop on smootherstep (zero velocity and acceleration at both ends), then a dwell with a sub-degree sway.
+> - **Settle-to-shot:** after scrolling stops within 0.42 vh of a chapter's rest point, an eased glide lands on it; user input cancels it.
+> - **Reveals:** scrubbed, staggered CSS reveals driven by `--show`, `--k`, `--i` and `--dir`, with words masked in titles and questions, and an intro rise on load.
+> - **Navigation:** gliding chapter jumps, a fade-through for far jumps, a themed curtain for page changes, and a "Skip the journey" button.
+
 > **Revision, 2026-12-01 (later): layout and score.**
 > - **Layout:** title cards alternate sides (MindHub, the Foundry and Write to me on the left; S3CURA and the Observatory on the right). The camera frames each machine in the space the card leaves.
 > - **Score:** an original generated score in a dark medieval idiom: three-four cello ostinato, bowed lament, harp, formant choir, and war drums that respond to camera motion. One mood per chapter. Off by default, with a toggle in the HUD and on the prologue. Requested Game of Thrones themes weren't used; they're copyrighted.

@@ -76,14 +76,40 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 .gl .title-card {
   position: sticky; top: max(92px, calc(50vh - var(--card-h, 420px) / 2));
   margin: 0 0 0 clamp(0px, 5vw, 96px); max-width: 540px;
-  opacity: var(--show, 0); transform: translateY(calc((1 - var(--show, 0)) * 28px));
   pointer-events: none;
 }
 .gl .title-card[data-visible] { pointer-events: auto; }
-.gl .title-card:focus-within { opacity: 1; transform: none; }
+/* keyboard focus inside a card shows it whole, wherever the scroll is */
+.gl .title-card:focus-within { --show: 1 !important; }
 .gl .title-card::before {
   content: ""; position: absolute; inset: -22% -46% -26% -34%; z-index: -1; pointer-events: none;
   background: radial-gradient(closest-side, rgb(10 8 6 / 0.93), rgb(10 8 6 / 0.78) 60%, transparent);
+  opacity: var(--show, 0);
+}
+/*
+  The reveal, scrubbed by scroll: each line of the card rises into place a beat after the one
+  above it, and leaves the way it is heading (--dir: 1 on the way in, -1 on the way out).
+  The title rises word by word from behind a mask.
+*/
+.gl .title-card > * {
+  --q: clamp(0, calc((var(--show, 0) - var(--k, 0) * 0.06) * 2.4), 1);
+  opacity: var(--q);
+  transform: translate3d(0, calc((1 - var(--q)) * 30px * var(--dir, 1)), 0);
+}
+.gl .title-card > :nth-child(2) { --k: 1; }
+.gl .title-card > :nth-child(3) { --k: 2; }
+.gl .title-card > :nth-child(4) { --k: 3; }
+.gl .title-card > :nth-child(5) { --k: 4; }
+.gl .title-card > :nth-child(6) { --k: 5; }
+.gl .title-card > :nth-child(7) { --k: 6; }
+.gl .title-card > :nth-child(8) { --k: 7; }
+.gl .title-card > :nth-child(9) { --k: 8; }
+.gl .title-card > .tc-title { opacity: 1; transform: none; }
+.gl .tc-title .w, .gl .chapter-q .w { display: inline-block; overflow: hidden; vertical-align: bottom; padding: 0.1em 0.04em 0.14em; margin: -0.1em -0.04em -0.14em; }
+.gl .tc-title .w > span {
+  display: inline-block;
+  --p: clamp(0, calc((var(--show, 0) - 0.03 - var(--i, 0) * 0.07) * 2.6), 1);
+  transform: translate3d(0, calc((1 - var(--p)) * 115% * var(--dir, 1)), 0);
 }
 .gl .title-card.center { margin-inline: auto; top: max(110px, 17vh); max-width: 900px; }
 /* every other chapter sets its card on the right, and the camera swings the machine to the left */
@@ -134,17 +160,25 @@ main { position: relative; z-index: 3; overflow-x: clip; }
 .chapter-q { max-width: 620px; margin: 0 auto 22px; font: italic 600 clamp(22px, 2.4vw, 28px)/1.3 var(--serif); color: var(--brass-2); }
 .gl .chapter-q {
   position: sticky; top: 40vh; z-index: 1; height: 0; max-width: none; margin: 0; overflow: visible;
-  text-align: center; pointer-events: none; opacity: var(--q, 0);
+  text-align: center; pointer-events: none;
 }
-.gl .chapter-q span {
+.gl .chapter-q > span {
   position: relative; display: block; width: min(940px, 90vw); margin-inline: auto;
   font-size: clamp(30px, 4.2vw, 60px); line-height: 1.14; color: var(--ivory); text-wrap: balance;
-  transform: translateY(-50%) translateY(calc((1 - var(--q, 0)) * 18px));
+  transform: translateY(-50%);
   text-shadow: 0 2px 28px rgb(0 0 0 / 0.85);
 }
-.gl .chapter-q span::before {
+/* the question arrives word by word, and leaves the same way */
+.gl .chapter-q .w > span {
+  display: inline-block;
+  --p: clamp(0, calc((var(--q, 0) - var(--i, 0) * 0.025) * 2.2), 1);
+  opacity: var(--p);
+  transform: translate3d(0, calc((1 - var(--p)) * 110% * var(--dir, 1)), 0);
+}
+.gl .chapter-q > span::before {
   content: ""; position: absolute; inset: -40% -12%; z-index: -1;
   background: radial-gradient(closest-side, rgb(10 8 6 / 0.8), rgb(10 8 6 / 0.5) 60%, transparent);
+  opacity: var(--q, 0);
 }
 
 /* ---------- hints that the machines are doors ---------- */
@@ -158,7 +192,7 @@ html:not(.gl) .tc-hint { display: none; }
   display: block; position: fixed; left: 0; top: 0; z-index: 6; margin: 0; pointer-events: none;
   padding: 8px 12px 7px; background: rgb(10 8 6 / 0.88); border: 1px solid var(--rule-2);
   font: italic 600 18px/1.2 var(--serif); color: var(--brass-2); white-space: nowrap;
-  opacity: 0; transform: translate3d(var(--hx, 0), var(--hy, 0), 0) translate(14px, 14px); transition: opacity 0.2s;
+  opacity: 0; transform: translate3d(var(--hx, 0), var(--hy, 0), 0) translate(14px, 14px); transition: opacity 0.25s, transform 0.35s var(--ease);
 }
 .gl .atlas-hint.on { opacity: 1; }
 .gl.over-machine, .gl.over-machine * { cursor: pointer; }
@@ -189,3 +223,11 @@ html:not(.gl) .tc-hint { display: none; }
 .tc-sound:hover { color: var(--ivory); border-color: var(--brass-2); }
 .tc-sound .on, .sound-on .tc-sound .off { display: none; }
 .sound-on .tc-sound .on { display: inline; }
+
+/* ---------- skipping the journey ---------- */
+.tc-skip {
+  margin-top: 2px; padding: 6px 0; border: 0; background: none; cursor: pointer;
+  font: 500 13px/1 var(--mono); letter-spacing: 0.22em; text-transform: uppercase; color: var(--ivory-3); transition: color 0.3s;
+}
+.tc-skip:hover { color: var(--ivory); }
+html:not(.gl) .tc-skip { display: none; }

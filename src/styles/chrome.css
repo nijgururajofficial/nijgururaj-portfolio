@@ -53,3 +53,23 @@
 }
 .foot a { color: var(--ivory-2); text-decoration: none; }
 .foot a:hover { color: var(--ivory); }
+
+/* ---------- the curtain between pages, and the fade for long jumps ---------- */
+.curtain {
+  position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; pointer-events: none;
+  background: radial-gradient(70% 60% at 50% 45%, #15100b, var(--night));
+  clip-path: inset(100% 0 0 0); transition: clip-path 0.72s cubic-bezier(0.76, 0, 0.24, 1);
+}
+.curtain.drop { clip-path: inset(0 0 0 0); pointer-events: auto; }
+.curtain.lift { clip-path: inset(0 0 100% 0); transition-duration: 0.95s; }
+.curtain.instant, .curtain.instant * { transition: none !important; }
+.curtain-inner { display: grid; justify-items: center; gap: 16px; opacity: 0; transform: translateY(16px); transition: opacity 0.45s 0.2s, transform 0.8s 0.2s var(--ease); }
+.curtain.drop .curtain-inner { opacity: 1; transform: none; }
+.curtain.lift .curtain-inner { opacity: 0; transform: translateY(-18px); transition-delay: 0s; transition-duration: 0.4s; }
+.curtain-k { font: 500 13px/1 var(--mono); letter-spacing: 0.26em; text-transform: uppercase; color: var(--brass); }
+.curtain-name { font: 700 clamp(34px, 5vw, 64px)/1 var(--title); letter-spacing: 0.04em; color: var(--ivory); text-align: center; }
+.curtain-line { display: block; width: min(420px, 60vw); height: 1px; background: var(--brass-2); transform: scaleX(0); transform-origin: left; transition: transform 1s 0.25s cubic-bezier(0.16, 1, 0.3, 1); }
+.curtain.drop .curtain-line { transform: scaleX(1); }
+.cut { position: fixed; inset: 0; z-index: 30; background: var(--night); opacity: 0; pointer-events: none; transition: opacity 0.38s cubic-bezier(0.65, 0, 0.35, 1); }
+.cut.on { opacity: 1; }
+@media (prefers-reduced-motion: reduce) { .curtain, .cut { display: none; } }

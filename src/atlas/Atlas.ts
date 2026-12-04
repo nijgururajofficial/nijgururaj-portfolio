@@ -273,32 +273,46 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
     return k === 1 ? p : { ...p, dist: p.dist * k };
   };
 
+  // One continuous swoop per chapter: from where the last chapter rested, up over the map and down
+  // past this chapter's opening framing (cfg.start) into its resting framing (cfg.end), easing out the
+  // whole way. Smootherstep has zero speed and zero acceleration at both ends, so the camera floats
+  // in and out of every move instead of braking. After the swoop the camera dwells, barely breathing,
+  // while the card is read.
+  const SWOOP = 0.6;
+  const smoother = (x: number) => x * x * x * (x * (x * 6 - 15) + 10);
+  const tmpC = new Vector3();
   const poseAt = (y: number): { pose: Pose; position: Vector3; shift: number[]; scene: number } => {
     let i = 0;
     for (let k = 0; k < SCENES.length; k++) if (y >= sectionTops[k] - 1) i = k;
     const t = localT(i, y);
     const cfg = SCENES[i];
-    const ARRIVE = 0.24;
-    if (i > 0 && t < ARRIVE && !o.reducedMotion) {
-      const k = ease.inOut(t / ARRIVE);
-      const prev = SCENES[i - 1];
-      poseToCamera(scaled(prev.end, i - 1), tmpA);
-      poseToCamera(scaled(cfg.start, i), tmpB);
-      lift.copy(tmpA).lerp(tmpB, 0.5);
-      lift.y += tmpA.distanceTo(tmpB) * 0.3 + 10;
-      const u = 1 - k;
-      tmpPos.set(
-        u * u * tmpA.x + 2 * u * k * lift.x + k * k * tmpB.x,
-        u * u * tmpA.y + 2 * u * k * lift.y + k * k * tmpB.y,
-        u * u * tmpA.z + 2 * u * k * lift.z + k * k * tmpB.z,
-      );
-      const pose = lerpPose(prev.end, cfg.start, k);
-      const s0 = frameShift(i - 1), s1 = frameShift(i);
-      return { pose, position: tmpPos, shift: [s0[0] + (s1[0] - s0[0]) * k, s0[1] + (s1[1] - s0[1]) * k], scene: i };
+    if (o.reducedMotion) return { pose: cfg.end, position: poseToCamera(scaled(cfg.end, i), tmpPos), shift: frameShift(i), scene: i };
+    const k = smoother(clamp01(t / SWOOP));
+    const from = i > 0 ? SCENES[i - 1].end : cfg.start;
+    poseToCamera(scaled(from, i > 0 ? i - 1 : i), tmpA);
+    poseToCamera(scaled(cfg.start, i), tmpB);
+    poseToCamera(scaled(cfg.end, i), tmpC);
+    lift.copy(tmpA).lerp(tmpB, 0.5);
+    if (i > 0) lift.y += tmpA.distanceTo(tmpB) * 0.3 + 10;
+    const u = 1 - k;
+    const b0 = u * u * u, b1 = 3 * u * u * k, b2 = 3 * u * k * k, b3 = k * k * k;
+    tmpPos.set(
+      b0 * tmpA.x + b1 * lift.x + b2 * tmpB.x + b3 * tmpC.x,
+      b0 * tmpA.y + b1 * lift.y + b2 * tmpB.y + b3 * tmpC.y,
+      b0 * tmpA.z + b1 * lift.z + b2 * tmpB.z + b3 * tmpC.z,
+    );
+    const pose = lerpPose(from, cfg.end, k);
+    // the dwell: a slow sway of a fraction of a degree around the subject, so the frame is alive but still
+    const dwell = smoother(clamp01((t - SWOOP) / 0.15));
+    if (dwell > 0) {
+      const a = Math.sin(time * 0.21) * 0.006 * dwell;
+      const dx = tmpPos.x - pose.target[0], dz = tmpPos.z - pose.target[2];
+      tmpPos.x = pose.target[0] + dx * Math.cos(a) - dz * Math.sin(a);
+      tmpPos.z = pose.target[2] + dx * Math.sin(a) + dz * Math.cos(a);
+      tmpPos.y += Math.sin(time * 0.33) * 0.04 * dwell;
     }
-    const k = o.reducedMotion ? 0 : ease.inOut(clamp01((t - (i > 0 ? ARRIVE : 0)) / (1 - (i > 0 ? ARRIVE : 0))));
-    const pose = lerpPose(cfg.start, cfg.end, k);
-    return { pose, position: poseToCamera(scaled(pose, i), tmpPos), shift: frameShift(i), scene: i };
+    const s0 = frameShift(i > 0 ? i - 1 : i), s1 = frameShift(i);
+    return { pose, position: tmpPos, shift: [s0[0] + (s1[0] - s0[0]) * k, s0[1] + (s1[1] - s0[1]) * k], scene: i };
   };
 
   const ray = new Raycaster();
@@ -311,7 +325,7 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
   const assemble = (y: number) => {
     SCENES.forEach((cfg, i) => {
       if (!cfg.site) return;
-      const a = o.reducedMotion ? (y >= sectionTops[i] - vh ? 1 : 0) : clamp01((localT(i, y) - 0.04) / 0.66);
+      const a = o.reducedMotion ? (y >= sectionTops[i] - vh ? 1 : 0) : clamp01((localT(i, y) - 0.04) / 0.6);
       assembled[cfg.site] = a;
       sites[cfg.site].assemble(ease.inOut(a));
     });
@@ -368,7 +382,7 @@ export async function createAtlas(o: AtlasOptions): Promise<AtlasHandle> {
       });
     }
     for (const tag of tagEls) {
-      let on = cfg.site === tag.site && t > 0.62 && t < 0.97 && !tag.hidden;
+      let on = cfg.site === tag.site && t > 0.6 && t < 0.92 && !tag.hidden;
       let x = 0, yy = 0;
       if (on) {
         tmpA.copy(tag.world).project(camera);

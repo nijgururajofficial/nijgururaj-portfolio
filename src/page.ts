@@ -8,7 +8,9 @@ import './styles/case.css';
 import { mountDiagrams } from './diagrams/mount';
 import { mountLive } from './ui/live';
 import { enhanceCases } from './ui/caseEnhance';
+import { initTransitions } from './ui/motion';
 
 mountDiagrams(document);
 mountLive(document);
 enhanceCases(document);
+initTransitions();
